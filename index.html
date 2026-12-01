@@ -1,0 +1,1251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light only" />
+<link rel="icon" href="data:," />
+<title>College Algebra Final Exam Review</title>
+<style>
+:root{
+  color-scheme: light only;
+  --sea:#16324A; --coast:#6E9BB0; --pale:#C7DCE6; --sand:#EDE5D3; --shell:#FBF8F1;
+  --ink:#1E2E3A; --muted:#6B7D88; --line:#ECE7DB; --card:#FFFFFF;
+  --good:#2E6B4F; --goodbg:#EAF3EC; --bad:#9F2F2D; --badbg:#FDEBEC;
+  --focus:#16324A;
+  --serif: Georgia, 'Times New Roman', Times, serif;
+  --sans: -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box}
+html{color-scheme: light only;scroll-behavior:smooth;background:#FBF8F1}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none !important; animation:none !important} }
+body{color-scheme: light only;margin:0;background:var(--shell);color:var(--ink);font-family:var(--sans);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:44px}
+button{font-family:var(--sans);cursor:pointer}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px 72px}
+.math{font-family:var(--mono);font-size:.95em;background:var(--sand);padding:1px 6px;border-radius:4px;white-space:nowrap}
+.mathblock{font-family:var(--mono);font-size:14.5px;background:#FBF8EF;border:1px solid #F0EADB;border-radius:10px;padding:16px 18px;margin:14px 0;overflow-x:auto;white-space:pre-wrap;line-height:1.75}
+
+/* Header — light: no boxed hero, just type and air */
+.hero{padding:34px 0 2px}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(28px,5vw,38px);line-height:1.15;letter-spacing:-.015em;margin:0 0 8px;color:var(--ink)}
+.hero p.lede{margin:0;max-width:60ch;color:var(--muted);font-size:16px}
+.wave{display:block;width:100%;height:20px;margin:14px 0 2px;color:var(--coast);opacity:.4}
+.progressbox{border:none;border-bottom:1px solid var(--line);background:transparent;border-radius:0;padding:14px 0 18px;margin:10px 0 4px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.progressbox .pct{font-family:var(--serif);font-size:24px;line-height:1;font-weight:500}
+.progressbox .lbl{color:var(--muted);font-size:13.5px}
+.bar{height:4px;background:#EFEAE0;border-radius:8px;overflow:hidden;flex:1 1 220px;min-width:160px}
+.bar > div{height:100%;background:var(--coast);width:0%;transition:width .4s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--sea);background:var(--sea);color:#FBF8F1;border-radius:6px;padding:10px 18px;font-size:15px;font-weight:600;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--sea)}
+.btn.small{padding:8px 14px;font-size:14px;min-height:40px}
+.btn:disabled{opacity:.45;cursor:default}
+
+/* Groups + topic cards */
+.group{margin-top:40px}
+.group h2{font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:-.01em;margin:0 0 4px}
+.group .gdesc{color:var(--muted);margin:0 0 18px;font-size:14.5px;max-width:66ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:12px}
+.tcard{position:relative;border:1px solid #F0EBDF;background:var(--card);border-radius:10px;padding:20px;text-align:left;width:100%;color:var(--ink);display:block;transition:border-color .2s ease, transform .2s ease}
+.tcard:hover{border-color:var(--pale);transform:translateY(-1px)}
+.tcard .num{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+.tcard h3{font-family:var(--serif);font-size:18.5px;font-weight:500;line-height:1.3;margin:6px 0 6px;padding-right:38px}
+.tcard p{margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.55}
+.tcard .motif{position:absolute;top:16px;right:16px;width:26px;height:26px;color:var(--coast);opacity:.5}
+.tcard .motif svg{width:100%;height:100%}
+.tcard .tbar{height:3px;background:#EFEAE0;border-radius:8px;overflow:hidden}
+.tcard .tbar > div{height:100%;background:var(--coast)}
+.tcard .tmeta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;color:var(--muted)}
+.status{font-size:12px;font-weight:600;padding:2px 9px;border-radius:8px;background:var(--pale);color:var(--sea)}
+.status.done{background:var(--goodbg);color:var(--good)}
+
+/* Topic view */
+.backbtn{background:none;border:none;color:var(--sea);font-size:15px;font-weight:600;padding:10px 4px;display:inline-flex;align-items:center;gap:6px}
+.topichead{padding:10px 0 0}
+.topichead .num{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.topichead h2{font-family:var(--serif);font-size:clamp(25px,4.5vw,34px);font-weight:500;letter-spacing:-.015em;line-height:1.18;margin:4px 0 8px}
+.topichead p{color:var(--muted);margin:0;max-width:64ch}
+.tabs{display:flex;gap:4px;margin:20px 0 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{border:none;background:none;padding:10px 14px;font-size:15px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;min-height:44px}
+.tab[aria-selected="true"]{color:var(--sea);border-bottom-color:var(--sea)}
+.panel h3{font-family:var(--serif);font-size:20px;font-weight:500;margin:26px 0 8px}
+.panel h3:first-child{margin-top:0}
+.panel p{max-width:68ch}
+.steps{margin:10px 0;padding-left:22px}
+.steps li{margin-bottom:8px;max-width:66ch}
+.watchout{border:1px solid #F0EADB;background:#FBF8EF;border-radius:10px;padding:14px 16px;margin:18px 0;max-width:68ch}
+.watchout strong{display:block;margin-bottom:4px}
+.watchout p{margin:0}
+
+/* Questions — lighter cards, more air */
+.qcard{border:1px solid #F0EBDF;background:var(--card);border-radius:10px;padding:22px;margin-bottom:12px}
+.qcard .qtag{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:6px}
+.qcard .qtext{font-size:16.5px;margin:0 0 14px;max-width:66ch}
+.choices{display:grid;gap:8px;max-width:560px}
+.choice{border:1px solid var(--line);background:var(--shell);color:var(--ink);border-radius:8px;padding:11px 14px;text-align:left;font-size:15.5px;font-family:var(--mono)}
+.choice:hover{border-color:var(--coast)}
+.choice.picked{border-color:var(--sea);background:var(--pale)}
+.choice.right{border-color:var(--good);background:var(--goodbg)}
+.choice.wrong{border-color:var(--bad);background:var(--badbg)}
+.qrow{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;max-width:560px}
+.qinput{flex:1 1 200px;border:1px solid var(--line);border-radius:8px;background:var(--shell);color:var(--ink);padding:10px 14px;font-size:16px;font-family:var(--mono)}
+.feedback{margin-top:12px;border-radius:8px;padding:12px 14px;font-size:15px;display:none;max-width:66ch}
+.feedback.show{display:block}
+.feedback.ok{background:var(--goodbg);color:var(--ink);border:1px solid var(--good)}
+.feedback.no{background:var(--badbg);color:var(--ink);border:1px solid var(--bad)}
+.feedback p{margin:0 0 6px}
+.feedback p:last-child{margin-bottom:0}
+.hintbtn{background:none;border:none;color:var(--sea);font-weight:600;font-size:14px;padding:8px 4px;text-decoration:underline;text-underline-offset:3px}
+.hintbox{display:none;color:var(--muted);font-size:14.5px;margin-top:4px;max-width:66ch}
+.hintbox.show{display:block}
+.qactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.scoreline{border:none;border-bottom:1px solid var(--line);background:transparent;border-radius:0;padding:6px 0 16px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.scoreline .big{font-family:var(--serif);font-size:22px;font-weight:500}
+
+/* ---- Interactive: Graph Lab (sliders move the graph live) ---- */
+.lab{border:1px solid #E3EDF2;background:#F7FAFB;border-radius:12px;padding:20px;margin-bottom:14px}
+.lab .labtag{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--coast);margin-bottom:4px}
+.lab h4{font-family:var(--serif);font-weight:500;font-size:19px;margin:0 0 4px}
+.lab p.labdesc{color:var(--muted);font-size:14px;margin:0 0 14px;max-width:62ch}
+.labgrid{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:720px){ .labgrid{grid-template-columns:300px 1fr;align-items:start} }
+.labgraph{background:var(--card);border:1px solid #EDF1F3;border-radius:10px;padding:8px}
+.labgraph svg{width:100%;height:auto;display:block}
+.labcontrols{display:grid;gap:12px}
+.ctl label{display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted);margin-bottom:2px}
+.ctl label output{font-family:var(--mono);color:var(--ink);font-weight:600}
+.ctl input[type="range"]{width:100%;accent-color:var(--sea);min-height:32px;cursor:pointer}
+.labeq{font-family:var(--mono);font-size:15px;background:var(--card);border:1px solid #EDF1F3;border-radius:8px;padding:10px 12px;line-height:1.6}
+.labnote{font-size:13.5px;color:var(--muted);line-height:1.55}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 13px;font-size:13.5px;min-height:38px}
+.seg button[aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:#FBF8F1}
+
+/* ---- Interactive: Drag the pieces ---- */
+.dragcard{border:1px solid #E3EDF2;background:#FDFEFE;border-radius:12px;padding:20px;margin-bottom:14px}
+.dragcard .labtag{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--coast);margin-bottom:4px}
+.dragcard h4{font-family:var(--serif);font-weight:500;font-size:19px;margin:0 0 4px}
+.dragcard p.ddesc{color:var(--muted);font-size:14px;margin:0 0 12px;max-width:62ch}
+.dproblem{font-family:var(--mono);font-size:15px;background:var(--sand);border-radius:8px;padding:12px 14px;margin:0 0 14px;line-height:1.7;overflow-x:auto}
+.dslots{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--mono);font-size:15px;line-height:2;margin-bottom:14px}
+.dslot{display:inline-flex;align-items:center;justify-content:center;min-width:74px;min-height:42px;padding:4px 10px;border:1.5px dashed var(--coast);border-radius:8px;background:var(--shell);color:var(--muted);font-size:13px;text-align:center;cursor:pointer;transition:border-color .15s, background .15s}
+.dslot.filled{border-style:solid;border-color:var(--sea);background:var(--pale);color:var(--ink);font-size:14.5px;font-weight:600}
+.dslot.over{border-color:var(--sea);background:var(--pale)}
+.dslot.right{border-color:var(--good);background:var(--goodbg)}
+.dslot.wrongslot{border-color:var(--bad);background:var(--badbg)}
+.dtray{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--shell);min-height:58px}
+.dtile{border:1px solid var(--coast);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px;font-family:var(--mono);font-size:14px;cursor:grab;min-height:40px;touch-action:none;user-select:none;-webkit-user-select:none}
+.dtile:active{cursor:grabbing}
+.dtile.selected{outline:2px solid var(--sea);outline-offset:2px}
+.dtile.used{opacity:.28;pointer-events:none}
+.dragcard .feedback{max-width:none}
+.dslots.vertical{flex-direction:column;align-items:stretch;font-family:var(--sans)}
+.dslot.block{justify-content:flex-start;text-align:left;min-height:48px;font-family:var(--sans);font-size:14px;line-height:1.45;width:100%}
+.dtile.step{border-radius:8px;font-family:var(--sans);text-align:left;line-height:1.45;white-space:normal}
+.dstepnum{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin:10px 0 2px}
+.dstepnum:first-child{margin-top:0}
+footer{border-top:1px solid var(--line);margin-top:48px;padding-top:18px;color:var(--muted);font-size:14px;max-width:66ch}
+
+/* ---- Search + topic index ---- */
+.toolbar{position:sticky;top:0;z-index:30;background:var(--shell);padding:14px 0 12px;display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line)}
+.searchbox{flex:1;display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid #E2DDD0;border-radius:10px;padding:0 6px 0 14px;min-height:48px}
+.searchbox:focus-within{border-color:var(--coast);box-shadow:0 0 0 3px var(--pale)}
+.searchbox svg{flex:0 0 18px;color:var(--muted)}
+.searchbox input{flex:1;border:none;background:transparent;color:var(--ink);font-family:var(--sans);font-size:16px;min-height:46px;outline:none;min-width:0}
+.searchbox input::placeholder{color:var(--muted)}
+.searchclear{border:none;background:var(--sand);color:var(--sea);border-radius:999px;width:34px;height:34px;min-height:34px;font-size:18px;line-height:1;display:none;align-items:center;justify-content:center;padding:0}
+.searchclear.show{display:inline-flex}
+.indexopen{white-space:nowrap}
+.searchmeta{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.noresults{border:1px dashed var(--coast);border-radius:10px;padding:22px;text-align:center;margin-top:22px;background:var(--card)}
+.noresults strong{font-family:var(--serif);font-weight:500;font-size:18px;display:block;margin-bottom:4px}
+.noresults p{margin:0;color:var(--muted);font-size:14.5px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.indexbackdrop{position:fixed;inset:0;background:rgba(22,50,74,.48);z-index:60;opacity:0;pointer-events:none;transition:opacity .22s ease}
+.indexbackdrop.open{opacity:1;pointer-events:auto}
+.indexdrawer{position:fixed;top:0;right:0;height:100dvh;width:min(372px,94vw);background:var(--shell);z-index:61;transform:translateX(102%);transition:transform .26s ease;display:flex;flex-direction:column;box-shadow:-12px 0 32px rgba(22,50,74,.18)}
+.indexdrawer.open{transform:translateX(0)}
+.indexhead{padding:18px 18px 12px;border-bottom:1px solid var(--line);background:var(--card)}
+.indexheadrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.indexhead h2{font-family:var(--serif);font-weight:500;font-size:22px;margin:0;line-height:1.2}
+.indexhead p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+.indexclose{border:1px solid var(--line);background:var(--shell);color:var(--sea);border-radius:999px;width:40px;height:40px;min-height:40px;font-size:20px;line-height:1;padding:0;flex:0 0 40px}
+.indexsearch{margin-top:12px;display:flex;align-items:center;gap:8px;background:var(--shell);border:1px solid var(--line);border-radius:8px;padding:0 12px}
+.indexsearch input{flex:1;border:none;background:transparent;font-size:15px;min-height:42px;outline:none;font-family:var(--sans);color:var(--ink);min-width:0}
+.indexbody{overflow-y:auto;padding:8px 14px 24px;-webkit-overflow-scrolling:touch}
+.indexgroup{margin-top:16px}
+.indexgroup h3{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 4px 8px;font-weight:700}
+.indexitem{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--card);border:1px solid #F0EBDF;border-radius:10px;padding:12px 13px;margin-bottom:8px;color:var(--ink)}
+.indexitem:hover{border-color:var(--pale)}
+.indexitem.active{border-color:var(--sea);background:#F2F7F9}
+.indexnum{flex:0 0 30px;width:30px;height:30px;border-radius:999px;background:var(--pale);color:var(--sea);font-family:var(--mono);font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.indexitem.active .indexnum{background:var(--sea);color:#fff}
+.indexmain{flex:1;min-width:0}
+.indexmain strong{display:block;font-size:15px;line-height:1.3;font-weight:600}
+.indexmain span{display:block;color:var(--muted);font-size:12.5px;line-height:1.4;margin-top:2px}
+.indexprog{flex:0 0 auto;text-align:right}
+.indexprog b{display:block;font-family:var(--mono);font-size:12px;color:var(--sea)}
+.indexprog span{font-size:11.5px;color:var(--muted)}
+.indexempty{padding:22px 10px;text-align:center;color:var(--muted);font-size:14.5px}
+body.draweropen{overflow:hidden}
+@media (max-width:560px){ .toolbar{flex-direction:column;align-items:stretch} .indexopen{width:100%} }
+.hidden{display:none !important}
+@media (max-width:560px){ .grid{grid-template-columns:1fr} .wrap{padding:0 16px 56px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ HOME ============ -->
+  <div id="homeView">
+    <header class="hero">
+      <h1>College Algebra<br>Final Exam Review</h1>
+      <p class="lede">Work through it one topic at a time. Each topic has a short lesson, problems you build by dragging the pieces into place, graphs you can move with sliders, the practice from your review guide, and a quick check at the end. Pick the topic where you left off and keep going.</p>
+      <svg class="wave" viewBox="0 0 600 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 13 Q 37.5 2, 75 13 T 150 13 T 225 13 T 300 13 T 375 13 T 450 13 T 525 13 T 600 13" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </header>
+
+    <div class="toolbar" role="search">
+      <div class="searchbox">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="searchInput" type="search" placeholder="Buscar un tema… ej. matrices, círculos, logaritmos" aria-label="Buscar un tema" autocomplete="off">
+        <button class="searchclear" id="searchClear" type="button" aria-label="Borrar búsqueda">&times;</button>
+      </div>
+      <button class="btn ghost indexopen" id="openIndexBtn" type="button" aria-haspopup="dialog" aria-controls="indexDrawer">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        Índice de temas
+      </button>
+    </div>
+    <p class="searchmeta hidden" id="searchMeta" aria-live="polite"></p>
+
+    <div class="progressbox">
+      <div>
+        <div class="pct" id="overallPct">0%</div>
+        <div class="lbl" id="overallLbl">0 of 0 questions answered correctly</div>
+      </div>
+      <div class="bar" role="progressbar" aria-label="Overall progress" id="overallBarWrap"><div id="overallBar"></div></div>
+      <button class="btn hidden" id="continueBtn" type="button">Continue where you left off</button>
+    </div>
+
+    <div id="groups"></div>
+    <div class="noresults hidden" id="noResults">
+      <strong>No se encontró ese tema</strong>
+      <p>Prueba con otra palabra: “matrices”, “parábola”, “sistemas”, “sucesiones”… o abre el índice para ver todos los temas.</p>
+      <p style="margin-top:12px"><button class="btn small" id="noResultsIndexBtn" type="button">Ver el índice completo</button></p>
+    </div>
+
+    <footer>
+      <p>Built from the College Algebra Final Exam Review guide (46 problems) plus the topics from your notebook list: Cramer's Rule, synthetic division, absolute value inequalities, sequences and series, and the rest. Answers use exact values unless a problem asks you to round.</p>
+    </footer>
+  </div>
+
+  <!-- ============ TOPIC ============ -->
+  <div id="topicView" class="hidden">
+    <div class="topbar">
+      <button class="backbtn" id="backBtn" type="button">&larr; All topics</button>
+      <button class="btn ghost small" id="openIndexBtn2" type="button" aria-haspopup="dialog" aria-controls="indexDrawer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        Índice de temas
+      </button>
+    </div>
+    <div class="topichead">
+      <div class="num" id="tNum"></div>
+      <h2 id="tTitle"></h2>
+      <p id="tDesc"></p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Topic sections">
+      <button class="tab" role="tab" id="tab-learn" aria-selected="true" data-tab="learn" type="button">Learn</button>
+      <button class="tab" role="tab" id="tab-practice" aria-selected="false" data-tab="practice" type="button">Practice</button>
+      <button class="tab" role="tab" id="tab-check" aria-selected="false" data-tab="check" type="button">Check yourself</button>
+    </div>
+    <div class="panel" id="panel-learn" role="tabpanel" aria-labelledby="tab-learn"></div>
+    <div class="panel hidden" id="panel-practice" role="tabpanel" aria-labelledby="tab-practice"></div>
+    <div class="panel hidden" id="panel-check" role="tabpanel" aria-labelledby="tab-check"></div>
+  </div>
+
+</div>
+
+<!-- ============ TOPIC INDEX DRAWER ============ -->
+<div class="indexbackdrop" id="indexBackdrop"></div>
+<aside class="indexdrawer" id="indexDrawer" role="dialog" aria-modal="true" aria-label="Índice de temas" aria-hidden="true">
+  <div class="indexhead">
+    <div class="indexheadrow">
+      <div>
+        <h2>Índice de temas</h2>
+        <p>Los 18 temas, uno por uno. Toca cualquiera para ir directo, sin bajar por toda la página.</p>
+      </div>
+      <button class="indexclose" id="closeIndexBtn" type="button" aria-label="Cerrar índice">&times;</button>
+    </div>
+    <div class="indexsearch">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--muted)"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="indexSearchInput" type="search" placeholder="Filtrar en el índice…" aria-label="Filtrar temas en el índice" autocomplete="off">
+    </div>
+  </div>
+  <div class="indexbody" id="indexList"></div>
+</aside>
+
+<script>
+/* ---------- Small line motifs, drawn in coastal blue ---------- */
+var MOTIFS = {
+  shell: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 32 C6 16 12 7 20 7 C28 7 34 16 34 32 Z"/><path d="M20 7 L20 32 M12 12 L16 32 M28 12 L24 32 M8 22 L32 22"/></svg>',
+  wave: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 16 Q10 7 17 16 T31 16 T39 16"/><path d="M3 26 Q10 17 17 26 T31 26 T39 26"/></svg>',
+  flower: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="20" cy="20" r="3.2"/><path d="M20 16 C15 10 17 4 20 4 C23 4 25 10 20 16 Z"/><path d="M24 18 C31 15 36 18 35 21 C34 24 27 25 24 18 Z"/><path d="M23 24 C27 30 24 36 21 35 C18 34 18 27 23 24 Z"/><path d="M17 24 C13 30 10 27 11 23 C12 20 16 19 17 24 Z"/><path d="M16 18 C9 16 5 13 7 10 C9 7 15 11 16 18 Z"/></svg>',
+  star: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 5 L24 15 L35 15 L26 22 L29 33 L20 26 L11 33 L14 22 L5 15 L16 15 Z"/><circle cx="20" cy="19" r="1.6"/></svg>',
+  umbrella: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20 C4 10 12 4 20 4 C28 4 36 10 36 20 C31 16 27 16 20 20 C13 16 9 16 4 20 Z"/><path d="M20 4 L20 30 C20 34 25 34 25 31"/></svg>',
+  sun: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="20" cy="20" r="7"/><path d="M20 5 V9 M20 31 V35 M5 20 H9 M31 20 H35 M9 9 L12 12 M28 28 L31 31 M31 9 L28 12 M12 28 L9 31"/></svg>',
+  coral: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 36 V18 M20 24 C14 22 11 17 12 11 M20 20 C26 18 29 13 28 7 M20 28 C16 27 13 24 13 20 M20 28 C24 27 27 24 27 20"/><circle cx="12" cy="9" r="2"/><circle cx="28" cy="5" r="2"/></svg>',
+  palm: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M18 36 C18 26 19 18 22 11"/><path d="M22 11 C16 5 8 5 4 9 M22 11 C20 3 14 1 10 3 M22 11 C26 3 33 2 36 5 M22 11 C28 7 35 9 37 13"/></svg>'
+};
+/* ---------- Topic data: lesson + practice + check ----------
+   Practice questions come from the review guide where noted ("Guide #n").
+   Answers accept the variants listed in `accept`. */
+var TOPICS = [
+{ id:'linear', num:1, group:0, motif:'wave', title:'Linear Equations',
+  desc:'One variable, fractions cleared by the LCD, and answers checked against the denominators.',
+  learn:{ idea:'Get the variable alone. If fractions appear, multiply every term by the least common denominator first. At the end, reject any answer that makes an original denominator zero.',
+    steps:['Clear fractions with the LCD, or clear decimals by multiplying by a power of 10.','Move variable terms to one side and constants to the other.','Divide by the coefficient of the variable.','Check the answer in the original equation, especially where denominators are involved.'],
+    example:'<div class="mathblock">(3x + 2)/(x − 2) + 1/x = −2/(x² − 2x)\nMultiply by x(x − 2):  x(3x + 2) + (x − 2) = −2\n3x² + 3x = 0  →  3x(x + 1) = 0  →  x = 0 or x = −1\nx = 0 makes 1/x undefined, so it is out.\nAnswer: x = −1</div>',
+    watch:'The most common loss here is keeping an extraneous answer. x = 0 solves the multiplied equation but not the original one, because the original has 1/x in it.'},
+  practice:[
+    {src:'Guide #1', q:'Solve: (3x + 2)/(x − 2) + 1/x = −2/(x² − 2x)', type:'choice', choices:['x = −1','x = 0','x = 0 or x = −1','x = 2'], answer:0, hint:'Multiply through by x(x − 2), then check both answers against the denominators.', explain:'After clearing fractions you get 3x(x + 1) = 0, so x = 0 or x = −1. But x = 0 makes 1/x undefined in the original equation, so only x = −1 counts.'},
+    {src:'Practice', q:'Solve: 3(x + 4) = 2x − 5', type:'input', accept:['-17','x=-17'], hint:'Distribute the 3 first, then move the x terms together.', explain:'3x + 12 = 2x − 5, so x = −5 − 12 = −17.'},
+    {src:'Practice', q:'Solve: x/3 + x/4 = 7', type:'input', accept:['12','x=12'], hint:'The LCD of 3 and 4 is 12.', explain:'Multiply by 12: 4x + 3x = 84, so 7x = 84 and x = 12.'},
+    {src:'Practice', q:'Solve: 0.2x + 4 = 1.4x − 8', type:'input', accept:['10','x=10'], hint:'Move the smaller x term to the other side so the coefficient stays positive.', explain:'4 + 8 = 1.4x − 0.2x, so 12 = 1.2x and x = 10.'}
+  ],
+  check:[
+    {q:'Solve: 5(x − 2) − 3 = 2(x + 4)', type:'input', accept:['7','x=7'], hint:'Distribute on both sides before combining.', explain:'5x − 13 = 2x + 8, so 3x = 21 and x = 7.'},
+    {q:'Solve: (x − 1)/2 + (x + 3)/4 = 4', type:'input', accept:['5','x=5'], hint:'Multiply every term by 4.', explain:'2(x − 1) + (x + 3) = 16 gives 3x + 1 = 16, so 3x = 15 and x = 5.'},
+    {q:'Which value must be excluded from the domain of (x + 1)/(x − 4)?', type:'choice', choices:['x = 4','x = −4','x = −1','x = 0'], answer:0, hint:'A denominator can never equal zero.', explain:'x − 4 = 0 when x = 4, and division by zero is undefined.'}
+  ]},
+{ id:'quadratic', num:2, group:0, motif:'shell', title:'Quadratic Equations',
+  desc:'Factoring, the square root method, and the quadratic formula, including answers with i.',
+  learn:{ idea:'Set the equation equal to zero. Try factoring first. If it does not factor, use the quadratic formula: x = (−b ± √(b² − 4ac)) / 2a. A negative number under the root means the answers involve i, where i² = −1.',
+    steps:['Write the equation as ax² + bx + c = 0.','Try to factor. If (x − r)(x − s) works, set each factor to zero.','Otherwise use the quadratic formula and simplify the root.','If b² − 4ac is negative, write the root with i and keep both answers.'],
+    example:'<div class="mathblock">x² + 4x + 20 = 0\na = 1, b = 4, c = 20\nx = (−4 ± √(16 − 80)) / 2 = (−4 ± √−64) / 2\n√−64 = 8i, so x = (−4 ± 8i) / 2 = −2 ± 4i</div>',
+    watch:'Do not stop when the discriminant is negative. On this exam those problems still have answers, written with i. Also divide both parts of the numerator by 2a, not just one of them.'},
+  practice:[
+    {src:'Guide #4', q:'Solve over the complex numbers: x² + 4x + 20 = 0', type:'choice', choices:['x = −2 ± 4i','x = 2 ± 4i','x = −4 ± 8i','No solution'], answer:0, hint:'The discriminant is 16 − 80 = −64.', explain:'x = (−4 ± √−64)/2 = (−4 ± 8i)/2 = −2 ± 4i.'},
+    {src:'Practice', q:'Solve: x² − 5x + 6 = 0. Give both answers separated by a comma, smaller first.', type:'input', accept:['2,3','2, 3','3,2','3, 2'], hint:'Find two numbers that multiply to 6 and add to −5.', explain:'(x − 2)(x − 3) = 0, so x = 2 or x = 3.'},
+    {src:'Practice', q:'Solve: x² + 6x + 5 = 0. Give both answers separated by a comma, smaller first.', type:'input', accept:['-5,-1','-5, -1','-1,-5','-1, -5'], hint:'Both factors will have plus signs inside, and both roots come out negative.', explain:'(x + 1)(x + 5) = 0, so x = −1 or x = −5.'},
+    {src:'Practice', q:'Solve by the square root method: x² = 49. Give both answers separated by a comma, smaller first.', type:'input', accept:['-7,7','-7, 7','7,-7','7, -7'], hint:'Taking a square root always gives two answers.', explain:'x = ±√49 = ±7.'}
+  ],
+  check:[
+    {q:'Solve: 2x² − 8x = 0. Give both answers separated by a comma, smaller first.', type:'input', accept:['0,4','0, 4','4,0','4, 0'], hint:'Factor out 2x first.', explain:'2x(x − 4) = 0, so x = 0 or x = 4.'},
+    {q:'What is the discriminant of x² − 3x + 5 = 0, and what does it tell you?', type:'choice', choices:['−11, so both solutions are complex with i','29, so two real solutions','−11, so no solution at all','9, so one repeated solution'], answer:0, hint:'Discriminant = b² − 4ac = 9 − 20.', explain:'b² − 4ac = −11. Negative means no real solutions, but there are two complex solutions written with i.'},
+    {q:'Solve: (x − 3)² = 16. Give both answers separated by a comma, smaller first.', type:'input', accept:['-1,7','-1, 7','7,-1','7, -1'], hint:'x − 3 = ±4.', explain:'x − 3 = 4 gives x = 7; x − 3 = −4 gives x = −1.'}
+  ]},
+{ id:'abs-eq', num:3, group:0, motif:'star', title:'Absolute Value Equations',
+  desc:'Split every absolute value equation into two cases: positive and negative.',
+  learn:{ idea:'|A| = k means the inside, A, is k units from zero, so A = k or A = −k. Solve both equations. If k is negative, there is no solution, because an absolute value can never be negative.',
+    steps:['Isolate the absolute value on one side first.','If the other side is negative, stop: no solution.','Write two equations, one with +k and one with −k.','Solve both and check each answer in the original.'],
+    example:'<div class="mathblock">|2x − 8| = 5\nCase 1: 2x − 8 = 5  →  x = 6.5\nCase 2: 2x − 8 = −5  →  x = 1.5</div>',
+    watch:'Isolate before you split. For |2x − 8| + 3 = 9, subtract 3 first. Splitting while the +3 is still attached gives wrong answers.'},
+  practice:[
+    {src:'Guide #2', q:'Solve: |2x − 8| = 5. Give both answers separated by a comma, smaller first.', type:'input', accept:['1.5,6.5','1.5, 6.5','3/2,13/2','3/2, 13/2'], hint:'Set 2x − 8 equal to 5, then equal to −5.', explain:'2x − 8 = 5 gives x = 6.5. 2x − 8 = −5 gives x = 1.5.'},
+    {src:'Practice', q:'Solve: |x + 3| = 7. Give both answers separated by a comma, smaller first.', type:'input', accept:['-10,4','-10, 4','4,-10','4, -10'], hint:'x + 3 = 7 or x + 3 = −7.', explain:'x = 4 or x = −10.'},
+    {src:'Practice', q:'Solve: |x − 5| = −3', type:'choice', choices:['No solution','x = 2','x = 8','x = 2 or x = 8'], answer:0, hint:'Can an absolute value ever come out negative?', explain:'No. An absolute value is a distance, so it is never negative. |x − 5| = −3 has no solution.'},
+    {src:'Practice', q:'Solve: |3x − 1| + 2 = 12. Give both answers separated by a comma, smaller first.', type:'input', accept:['-3,11/3','-3, 11/3','11/3,-3','11/3, -3'], hint:'Subtract 2 first, then split into two cases.', explain:'|3x − 1| = 10. Then 3x − 1 = 10 gives x = 11/3, and 3x − 1 = −10 gives x = −3.'}
+  ],
+  check:[
+    {q:'Solve: |x| = 9. Give both answers separated by a comma, smaller first.', type:'input', accept:['-9,9','-9, 9','9,-9'], hint:'Which numbers are 9 units from zero?', explain:'x = 9 or x = −9.'},
+    {q:'Solve: 2|x − 4| = 14. Give both answers separated by a comma, smaller first.', type:'input', accept:['-3,11','-3, 11','11,-3'], hint:'Divide by 2 before splitting.', explain:'|x − 4| = 7, so x − 4 = 7 or x − 4 = −7, giving x = 11 or x = −3.'},
+    {q:'How many solutions does |4x + 2| = 0 have?', type:'choice', choices:['One','Two','None','Infinitely many'], answer:0, hint:'Zero has no positive or negative twin.', explain:'Only one: 4x + 2 = 0, so x = −1/2. The +0 and −0 cases are the same equation.'}
+  ]},
+{ id:'radical', num:4, group:0, motif:'coral', title:'Square Root & Cube Root Equations',
+  desc:'Isolate the root, raise both sides to the matching power, and check for extraneous answers.',
+  learn:{ idea:'To undo a square root, square both sides. To undo a cube root, cube both sides. Squaring can create answers that do not work in the original equation, so every answer gets checked. Cube roots do not have that problem, and they accept negative inputs.',
+    steps:['Isolate the radical on one side.','Raise both sides to the power that matches the root.','Solve the equation that is left.','Check every answer in the original equation and drop the ones that fail.'],
+    example:'<div class="mathblock">√(x + 3) + 3 = x\n√(x + 3) = x − 3\nx + 3 = x² − 6x + 9  →  x² − 7x + 6 = 0  →  x = 1 or x = 6\nCheck x = 1: √4 + 3 = 5, but the right side is 1. Out.\nCheck x = 6: √9 + 3 = 6. Works.\nAnswer: x = 6</div>',
+    watch:'The check is not optional on square root equations. Half the point of these problems is the answer that looks fine and is not.'},
+  practice:[
+    {src:'Guide #3', q:'Solve: √(x + 3) + 3 = x', type:'choice', choices:['x = 6 only','x = 1 only','x = 1 or x = 6','x = 3'], answer:0, hint:'Isolate the root, square, then check both answers.', explain:'Squaring gives x = 1 or x = 6, but x = 1 fails the check (√4 + 3 = 5, not 1). Only x = 6 works.'},
+    {src:'Practice', q:'Solve: √(2x + 1) = 5', type:'input', accept:['12','x=12'], hint:'Square both sides, then solve.', explain:'2x + 1 = 25, so 2x = 24 and x = 12. Check: √25 = 5. Works.'},
+    {src:'Practice', q:'Solve: ∛(x − 2) = 3', type:'input', accept:['29','x=29'], hint:'Cube both sides. 3³ = 27.', explain:'x − 2 = 27, so x = 29.'},
+    {src:'Practice', q:'Solve: √x = x − 2', type:'choice', choices:['x = 4 only','x = 1 only','x = 1 or x = 4','No solution'], answer:0, hint:'Squaring gives a quadratic. Check both roots.', explain:'x = x² − 4x + 4 leads to x = 1 or x = 4. x = 1 gives √1 = 1 but 1 − 2 = −1, so it is out. Only x = 4 works.'}
+  ],
+  check:[
+    {q:'Solve: √(x + 7) = 4', type:'input', accept:['9','x=9'], hint:'Square both sides.', explain:'x + 7 = 16, so x = 9.'},
+    {q:'Solve: ∛(2x + 6) = 2', type:'input', accept:['1','x=1'], hint:'Cube both sides: 2x + 6 = 8.', explain:'2x + 6 = 8, so x = 1.'},
+    {q:'Why do square root equations need a check but cube root equations usually do not?', type:'choice', choices:['Squaring erases the sign, so it can add answers that were never there','Cube roots are always positive','Squaring is not allowed in algebra','They do not; checks are optional'], answer:0, hint:'Think about what (−3)² and (3)² have in common.', explain:'Squaring makes negative and positive inputs give the same output, so the squared equation can have extra answers. Cubing keeps the sign, so it does not add any.'}
+  ]},
+{ id:'explog-eq', num:5, group:0, motif:'sun', title:'Exponential & Logarithmic Equations',
+  desc:'Same base on both sides for exponentials; combine logs, then undo them, for logarithmic equations.',
+  learn:{ idea:'For exponential equations, rewrite both sides with the same base and set the exponents equal. If that is not possible, take a log of both sides. For log equations, combine the logs into one, rewrite in exponential form, solve, and check that every log argument stays positive.',
+    steps:['Log equation: use log A + log B = log(AB) or log A − log B = log(A/B) to get one log per side.','Rewrite log_b(x) = k as x = b^k, or set the arguments equal when both sides are the same log.','Exponential equation: match the bases if you can; otherwise take ln of both sides.','Check the domain: nothing inside a log can be zero or negative.'],
+    example:'<div class="mathblock">log x + log(2x + 1) = 1   (base 10)\nlog(x(2x + 1)) = 1  →  2x² + x = 10\n2x² + x − 10 = 0  →  (2x + 5)(x − 2) = 0\nx = 2 or x = −5/2. x must be positive, so x = 2.</div>',
+    watch:'Log answers get rejected on domain grounds, the same way radical answers get rejected on checks. A negative x inside log x is not a solution, even if the algebra produced it.'},
+  practice:[
+    {src:'Guide #5', q:'Solve: log x + log(2x + 1) = 1', type:'input', accept:['2','x=2'], hint:'Combine into log(x(2x + 1)) = 1, so x(2x + 1) = 10.', explain:'2x² + x − 10 = 0 factors to (2x + 5)(x − 2) = 0. x = −5/2 is outside the domain, so x = 2.'},
+    {src:'Guide #6', q:'Solve: log₅(x + 7) = 2 + log₅(x − 1)', type:'input', accept:['4/3','x=4/3'], hint:'Move the logs together: log₅((x + 7)/(x − 1)) = 2, so the ratio equals 25.', explain:'(x + 7)/(x − 1) = 25 gives x + 7 = 25x − 25, so 32 = 24x and x = 4/3.'},
+    {src:'Guide #7', q:'Solve: ln x − ln(x − 3) = ln 5', type:'input', accept:['3.75','15/4','x=3.75','x=15/4'], hint:'The left side is ln(x/(x − 3)). Set the argument equal to 5.', explain:'x/(x − 3) = 5 gives x = 5x − 15, so 4x = 15 and x = 15/4 = 3.75.'},
+    {src:'Guide #8', q:'Solve: 2^(x − 1) = 17. Round to the nearest thousandth.', type:'input', accept:['5.087','x=5.087'], hint:'x − 1 = log₂17 = ln 17 / ln 2 ≈ 4.087.', explain:'x = 1 + log₂(17) ≈ 1 + 4.087 = 5.087.'},
+    {src:'Guide #9', q:'Solve: (1/3)^(3x + 6) = 9^(x − 5)', type:'input', accept:['0.8','4/5','x=0.8','x=4/5'], hint:'Write both sides as powers of 3: (1/3) = 3^(−1) and 9 = 3².', explain:'−(3x + 6) = 2(x − 5) gives −3x − 6 = 2x − 10, so 4 = 5x and x = 4/5 = 0.8.'}
+  ],
+  check:[
+    {q:'Solve: 3^(2x) = 27', type:'input', accept:['1.5','3/2','x=1.5'], hint:'27 = 3³.', explain:'2x = 3, so x = 3/2.'},
+    {q:'Solve: log₂(x) = 5', type:'input', accept:['32','x=32'], hint:'Rewrite as an exponential: x = 2⁵.', explain:'x = 2⁵ = 32.'},
+    {q:'Solve: log(x − 1) + log(x + 1) = log 8', type:'input', accept:['3','x=3'], hint:'(x − 1)(x + 1) = x² − 1 = 8.', explain:'x² = 9, so x = ±3. x = −3 is outside the domain, leaving x = 3.'}
+  ]},
+{ id:'inequalities', num:6, group:0, motif:'wave', title:'Inequalities & Absolute Value Inequalities',
+  desc:'Solve like an equation, flip the sign when you multiply or divide by a negative, and answer in interval notation.',
+  learn:{ idea:'Linear inequalities solve like equations, with one extra rule: multiplying or dividing both sides by a negative number flips the inequality sign. Absolute value splits by size: |A| < k means −k < A < k (one interval, "and"), while |A| > k means A < −k or A > k (two intervals, "or").',
+    steps:['Isolate the variable term.','Divide or multiply, and flip the sign if that number is negative.','For absolute value, decide "and" (less than) or "or" (greater than) before splitting.','Write the answer in interval notation and picture it on a number line: bracket for included, parenthesis for not included.'],
+    example:'<div class="mathblock">|2 − 3x| ≥ 11\nGreater than means "or" — split into two branches:\nBranch 1: 2 − 3x ≥ 11  →  −3x ≥ 9  →  x ≤ −3\nBranch 2: 2 − 3x ≤ −11  →  −3x ≤ −13  →  x ≥ 13/3\nInterval notation: (−∞, −3] ∪ [13/3, ∞)</div>',
+    watch:'Forgetting the flip is the single most common error on this whole exam section. It only happens with multiplication or division by a negative, never with adding or subtracting.'},
+  practice:[
+    {src:'Guide #17', q:'Solve and give interval notation: |2 − 3x| ≥ 11', type:'choice', choices:['(−∞, −3] ∪ [13/3, ∞)','[−3, 13/3]','(−∞, −3]','[13/3, ∞)'], answer:0, hint:'Greater than means "or": split into two branches, 2 − 3x ≥ 11 or 2 − 3x ≤ −11. Flip the sign when you divide by −3.', explain:'Branch 1: 2 − 3x ≥ 11 gives −3x ≥ 9, so x ≤ −3. Branch 2: 2 − 3x ≤ −11 gives −3x ≤ −13, so x ≥ 13/3. Combined: (−∞, −3] ∪ [13/3, ∞).'},
+    {src:'Guide #18', q:'Solve and give interval notation: |−8x + 9| < 6', type:'choice', choices:['(3/8, 15/8)','(3/8, ∞)','(−∞, 15/8)','[3/8, 15/8]'], answer:0, hint:'Less than means "and", one interval: −6 < −8x + 9 < 6.', explain:'Subtract 9 across: −15 < −8x < −3. Divide by −8 and flip both signs: 15/8 > x > 3/8, which is (3/8, 15/8).'},
+    {src:'Practice', q:'Solve: |x − 2| < 5. Give interval notation.', type:'choice', choices:['(−3, 7)','(−7, 3)','(−∞, −3) ∪ (7, ∞)','[−3, 7]'], answer:0, hint:'Less than means one interval: −5 < x − 2 < 5.', explain:'Add 2 across all three parts: −3 < x < 7, written (−3, 7).'},
+    {src:'Practice', q:'Solve: |2x + 1| ≥ 7. Give interval notation.', type:'choice', choices:['(−∞, −4] ∪ [3, ∞)','[−4, 3]','(−∞, −3] ∪ [4, ∞)','(−4, 3)'], answer:0, hint:'Greater than means "or": 2x + 1 ≥ 7 or 2x + 1 ≤ −7.', explain:'2x + 1 ≥ 7 gives x ≥ 3. 2x + 1 ≤ −7 gives x ≤ −4. Combined: (−∞, −4] ∪ [3, ∞).'}
+  ],
+  check:[
+    {q:'Solve: 4x − 7 > 9. Give interval notation.', type:'choice', choices:['(4, ∞)','(−∞, 4)','[4, ∞)','(−4, ∞)'], answer:0, hint:'4x > 16. No negative division here, so no flip.', explain:'4x > 16, so x > 4, written (4, ∞). Parentheses because 4 itself does not satisfy the strict inequality.'},
+    {q:'Solve: −2x ≤ 10. Give interval notation.', type:'choice', choices:['[−5, ∞)','(−∞, −5]','[5, ∞)','(−∞, 5]'], answer:0, hint:'You divide by −2. What happens to ≤?', explain:'Dividing by −2 flips ≤ to ≥: x ≥ −5, written [−5, ∞).'},
+    {q:'Solve: |x + 4| ≤ 3. Give interval notation.', type:'choice', choices:['[−7, −1]','[−1, 7]','(−∞, −7] ∪ [−1, ∞)','[−7, 1]'], answer:0, hint:'−3 ≤ x + 4 ≤ 3, then subtract 4 everywhere.', explain:'−7 ≤ x ≤ −1, written [−7, −1].'}
+  ]},
+{ id:'lines', num:7, group:1, motif:'palm', title:'Lines: Slope, Intercepts & Forms',
+  desc:'Slope from two points, slope-intercept form, point-slope form, standard form, parallel and perpendicular lines, and distance.',
+  learn:{ idea:'Slope is m = (y₂ − y₁)/(x₂ − x₁). Build the equation with point-slope form, y − y₁ = m(x − x₁), then solve for y to get slope-intercept form, y = mx + b. Parallel lines share the same slope. Perpendicular slopes multiply to −1, so flip the fraction and change the sign. A horizontal line is y = a number; a vertical line is x = a number and has no slope-intercept form.',
+    steps:['Find m from the two points, or read it off the given line.','Pick one point and write y − y₁ = m(x − x₁).','Distribute and solve for y if slope-intercept form is asked for.','Distance between two points: d = √((x₂ − x₁)² + (y₂ − y₁)²).'],
+    example:'<div class="mathblock">Line through (3, 9) and (5, −4)\nm = (−4 − 9)/(5 − 3) = −13/2\ny − 9 = −13/2 (x − 3)\ny = −13/2 x + 57/2</div>',
+    watch:'Vertical lines are the trap. x = 2 has undefined slope and cannot be written as y = mx + b. If a problem asks for slope-intercept form "if possible," a vertical line is exactly the case where it is not possible.'},
+  practice:[
+    {src:'Guide #12', q:'Find the equation of the line through (3, 9) and (5, −4), in slope-intercept form.', type:'choice', choices:['y = −13/2 x + 57/2','y = 13/2 x − 57/2','y = −2/13 x + 9','y = −13/2 x + 9'], answer:0, hint:'m = (−4 − 9)/(5 − 3) = −13/2. Then use the point (3, 9) to find b.', explain:'m = −13/2. From 9 = −13/2(3) + b, b = 9 + 39/2 = 57/2. So y = −13/2 x + 57/2.'},
+    {src:'Guide #13', q:'Write the equation of the horizontal line through (3, −5).', type:'input', accept:['y=-5','y = -5'], hint:'A horizontal line keeps the same y everywhere.', explain:'Every point on the line has y = −5, so the equation is y = −5.'},
+    {src:'Guide #14', q:'Write the equation of the vertical line through (2, −1).', type:'input', accept:['x=2','x = 2'], hint:'A vertical line keeps the same x everywhere.', explain:'Every point on the line has x = 2, so the equation is x = 2. It has no slope-intercept form.'},
+    {src:'Guide #15', q:'Find the line parallel to y + 6x = 4 through (3, 4), in slope-intercept form.', type:'choice', choices:['y = −6x + 22','y = −6x + 4','y = 6x − 14','y = (1/6)x + 4'], answer:0, hint:'The given line is y = −6x + 4, so the slope is −6. Parallel means the same slope.', explain:'m = −6. From 4 = −6(3) + b, b = 22. So y = −6x + 22.'},
+    {src:'Guide #16', q:'Find the line perpendicular to 7x + 4y = 69 through (7, −5), in slope-intercept form.', type:'choice', choices:['y = 4/7 x − 9','y = −7/4 x + 29/4','y = 4/7 x − 5','y = −4/7 x − 1'], answer:0, hint:'The given slope is −7/4. The perpendicular slope flips it and changes the sign: 4/7.', explain:'Perpendicular slope is 4/7. y + 5 = 4/7 (x − 7) gives y = 4/7 x − 4 − 5 = 4/7 x − 9.'},
+    {src:'Guide #40', q:'Find the distance between (4, −1) and (6, −7). Give the exact simplified value.', type:'choice', choices:['2√10','√10','6√2','40'], answer:0, hint:'d = √((6 − 4)² + (−7 + 1)²) = √(4 + 36).', explain:'d = √40 = 2√10 ≈ 6.32.'}
+  ],
+  check:[
+    {q:'Find the slope of the line through (2, 3) and (6, 11).', type:'input', accept:['2','m=2'], hint:'m = (11 − 3)/(6 − 2).', explain:'m = 8/4 = 2.'},
+    {q:'What are the x-intercept and y-intercept of 3x + 2y = 12? Give them as "x-int, y-int".', type:'input', accept:['4,6','4, 6'], hint:'For the x-intercept set y = 0. For the y-intercept set x = 0.', explain:'y = 0 gives x = 4. x = 0 gives y = 6.'},
+    {q:'Write 2x − 3y = 6 in slope-intercept form.', type:'choice', choices:['y = 2/3 x − 2','y = −2/3 x − 2','y = 2/3 x + 2','y = 3/2 x − 2'], answer:0, hint:'Move 2x over, then divide everything by −3.', explain:'−3y = −2x + 6, and dividing by −3 gives y = 2/3 x − 2.'}
+  ]},
+{ id:'circles', num:8, group:1, motif:'shell', title:'Circles: Center-Radius Form',
+  desc:'Read the center and radius from (x − h)² + (y − k)² = r², and complete the square to get there.',
+  learn:{ idea:'Center-radius form is (x − h)² + (y − k)² = r², with center (h, k) and radius r. The signs inside the parentheses are flipped: (x + 6)² means h = −6. To convert from x² + y² + Dx + Ey + F = 0, complete the square on x and on y separately.',
+    steps:['Group the x terms and the y terms, and move the constant to the right.','Complete the square for x: take half the x coefficient, square it, add it to both sides.','Do the same for y.','Factor both sides. The right side is r², so take its square root for the radius.'],
+    example:'<div class="mathblock">x² + y² + 8x − 10y − 8 = 0\n(x² + 8x + 16) + (y² − 10y + 25) = 8 + 16 + 25\n(x + 4)² + (y − 5)² = 49\nCenter (−4, 5), radius 7</div>',
+    watch:'Two sign traps in a row: the center takes the opposite sign from what is written, and the radius is the square root of the right side, not the right side itself. 49 on the right means r = 7.'},
+  practice:[
+    {src:'Guide #10', q:'Write the center-radius form of the circle with center (−6, 4) and radius 3.', type:'choice', choices:['(x + 6)² + (y − 4)² = 9','(x − 6)² + (y + 4)² = 9','(x + 6)² + (y − 4)² = 3','(x − 6)² + (y − 4)² = 3'], answer:0, hint:'(x − h)² uses h = −6, so it becomes (x + 6)². And r² = 9, not 3.', explain:'Center (−6, 4) gives (x + 6)² + (y − 4)², and radius 3 gives r² = 9.'},
+    {src:'Guide #11', q:'Find the center of x² + y² + 8x − 10y − 8 = 0. Give it as (h, k).', type:'input', accept:['(-4,5)','(-4, 5)','-4,5'], hint:'Complete the square: (x + 4)² + (y − 5)² = 49.', explain:'Completing the square gives (x + 4)² + (y − 5)² = 49, so the center is (−4, 5).'},
+    {src:'Guide #11', q:'For the same circle, x² + y² + 8x − 10y − 8 = 0, what is the radius?', type:'input', accept:['7','r=7'], hint:'The right side after completing the square is 49.', explain:'r² = 49, so r = 7.'},
+    {src:'Practice', q:'Find the center and radius of (x − 2)² + (y + 1)² = 25.', type:'choice', choices:['Center (2, −1), r = 5','Center (−2, 1), r = 5','Center (2, −1), r = 25','Center (−2, −1), r = 5'], answer:0, hint:'Flip both signs for the center; take the square root for the radius.', explain:'h = 2, k = −1, and r = √25 = 5.'}
+  ],
+  check:[
+    {q:'Write the equation of the circle with center (1, −3) and radius 4.', type:'choice', choices:['(x − 1)² + (y + 3)² = 16','(x + 1)² + (y − 3)² = 16','(x − 1)² + (y + 3)² = 4','(x − 1)² + (y − 3)² = 16'], answer:0, hint:'k = −3 turns into (y + 3)², and 4² = 16.', explain:'(x − 1)² + (y − (−3))² = 4², which is (x − 1)² + (y + 3)² = 16.'},
+    {q:'Find the radius of x² + y² − 6x + 4y = 12 after completing the square. (Hint: the right side becomes 25.)', type:'input', accept:['5','r=5'], hint:'r = √25.', explain:'(x − 3)² + (y + 2)² = 25, so r = 5. The center is (3, −2).'},
+    {q:'A circle has center (0, 0) and radius 6. Which point is on the circle?', type:'choice', choices:['(6, 0)','(6, 6)','(3, 3)','(0, 5)'], answer:0, hint:'Points on the circle are exactly 6 units from the origin.', explain:'(6, 0) is 6 units from (0, 0). (0, 5) is only 5 units away, and (6, 6) is about 8.5.'}
+  ]},
+{ id:'parents', num:9, group:1, motif:'umbrella', title:'Parent Functions & Transformations',
+  desc:'The basic shapes, and what shifts, flips, and stretches do to them, plus domain and range after the move.',
+  learn:{ idea:'Start from the parent: constant, linear x, quadratic x², cubic x³, square root √x, cube root ∛x, absolute value |x|, exponential b^x. In y = a·f(b(x − h)) + k: h shifts right, k shifts up, a negative a flips the graph over the x-axis, and |a| > 1 stretches it vertically. Domain and range are read off the transformed graph, not the parent.',
+    steps:['Name the parent function from the shape inside.','Read h and k: the graph moves right h and up k. Watch the sign on h.','A negative sign in front flips the graph.','State the domain and range of the new graph, using its new starting point or vertex.'],
+    example:'<div class="mathblock">f(x) = |−x + 1| − 2\nParent: |x|, the V shape with vertex (0, 0)\n−x + 1 = −(x − 1), so the vertex moves to x = 1,\nand −2 shifts it down 2. Vertex: (1, −2)\nDomain: (−∞, ∞)   Range: [−2, ∞)</div>',
+    watch:'(x + 1) shifts left, not right. The shift works opposite to the sign you see, because the form is (x − h). This one sign costs more points than everything else in the topic combined.'},
+  practice:[
+    {src:'Guide #19', q:'For f(x) = |−x + 1| − 2, what is the domain?', type:'choice', choices:['(−∞, ∞)','[−1, ∞)','[1, ∞)','(−∞, −2]'], answer:0, hint:'This is an absolute value function, not a square root. Absolute value accepts any real input.', explain:'There is no root, fraction, or log restricting the input, so the domain is (−∞, ∞), all real numbers.'},
+    {src:'Guide #19', q:'For the same f(x) = |−x + 1| − 2, what is the range?', type:'choice', choices:['[−2, ∞)','(−∞, −2]','(−∞, ∞)','[2, ∞)'], answer:0, hint:'|−x + 1| is never negative, so its smallest value is 0. Then subtract 2.', explain:'|−x + 1| ≥ 0, so |−x + 1| − 2 ≥ −2. The range is [−2, ∞).'},
+    {src:'Guide #19', q:'For the same f(x) = |−x + 1| − 2, where is the vertex?', type:'input', accept:['(1,-2)','(1, -2)','1,-2'], hint:'The vertex is where the inside is zero: −x + 1 = 0, and the −2 outside gives the y-value.', explain:'−x + 1 = 0 when x = 1, and f(1) = 0 − 2 = −2. The vertex is (1, −2).'},
+    {src:'Guide #23', q:'For f(x) = (1/2)^x − 3, find the y-intercept.', type:'input', accept:['-2','y=-2'], hint:'Set x = 0. Any nonzero base to the 0 power is 1.', explain:'f(0) = 1 − 3 = −2.'},
+    {src:'Guide #23', q:'For f(x) = (1/2)^x − 3, what is the horizontal asymptote?', type:'input', accept:['y=-3','y = -3','-3'], hint:'(1/2)^x gets close to 0 but the −3 stays.', explain:'As x grows, (1/2)^x → 0, so f(x) → −3. The horizontal asymptote is y = −3.'},
+    {src:'Practice', q:'Describe the move from y = x² to y = (x − 4)² + 1.', type:'choice', choices:['Right 4, up 1','Left 4, up 1','Right 4, down 1','Left 4, down 1'], answer:0, hint:'(x − h) with h = 4 moves right. +k with k = 1 moves up.', explain:'Right 4 and up 1. The vertex moves from (0, 0) to (4, 1).'}
+  ],
+  check:[
+    {q:'What is the parent function of f(x) = |x − 3| + 2, and where is its vertex?', type:'choice', choices:['Absolute value, vertex (3, 2)','Absolute value, vertex (−3, 2)','Quadratic, vertex (3, 2)','Square root, vertex (3, 2)'], answer:0, hint:'The V shape gives it away.', explain:'It is the absolute value parent shifted right 3 and up 2, so the vertex is (3, 2).'},
+    {q:'State the domain of f(x) = √(x − 5).', type:'choice', choices:['[5, ∞)','(−∞, 5]','[−5, ∞)','All real numbers'], answer:0, hint:'x − 5 ≥ 0.', explain:'x ≥ 5, so the domain is [5, ∞).'},
+    {q:'In f(x) = −2(x + 1)², what does the −2 do?', type:'choice', choices:['Flips the parabola and stretches it vertically','Shifts it left 2','Shifts it down 2','Makes it wider'], answer:0, hint:'The sign flips; the size stretches.', explain:'The negative sign reflects the graph over the x-axis, and the factor 2 stretches it vertically, making it narrower.'}
+  ]},
+{ id:'quad-graph', num:10, group:1, motif:'sun', title:'Graphing Quadratics',
+  desc:'Vertex, axis of symmetry, intercepts, maximum or minimum, domain and range of a parabola.',
+  learn:{ idea:'For f(x) = a(x − h)² + k, the vertex is (h, k) and the axis of symmetry is x = h. For standard form ax² + bx + c, the vertex x-coordinate is −b/(2a). The parabola opens up when a > 0 (vertex is a minimum) and down when a < 0 (vertex is a maximum). Domain is always all real numbers; the range stops at the vertex.',
+    steps:['Get the vertex: read (h, k) from vertex form, or use x = −b/(2a) and plug back in.','y-intercept: set x = 0.','x-intercepts: set f(x) = 0 and solve.','Decide max or min from the sign of a, then write the range from the vertex value.'],
+    example:'<div class="mathblock">y = x² + 2x − 8\nVertex x = −2/2 = −1, and y = 1 − 2 − 8 = −9\nVertex (−1, −9), axis x = −1\nx-intercepts: (x + 4)(x − 2) = 0 → x = −4, 2\ny-intercept: −8. Opens up, so −9 is a minimum.\nDomain: all reals. Range: [−9, ∞)</div>',
+    watch:'The range goes from the y-value of the vertex, not the x-value. Mixing those two up is the standard error here.'},
+  practice:[
+    {src:'Guide #20', q:'Find the vertex of f(x) = −2(x + 1)² + 4.', type:'input', accept:['(-1,4)','(-1, 4)','-1,4'], hint:'Vertex form is a(x − h)² + k. Here h = −1.', explain:'h = −1 and k = 4, so the vertex is (−1, 4).'},
+    {src:'Guide #20', q:'Find the y-intercept of f(x) = −2(x + 1)² + 4.', type:'input', accept:['2','y=2'], hint:'Set x = 0: −2(1)² + 4.', explain:'f(0) = −2 + 4 = 2.'},
+    {src:'Guide #20', q:'Find the x-intercepts of f(x) = −2(x + 1)² + 4.', type:'choice', choices:['x = −1 + √2 and x = −1 − √2','x = 1 + √2 and x = 1 − √2','x = −1 + 2 and x = −1 − 2','x = 2 and x = −2'], answer:0, hint:'Set f(x) = 0: −2(x + 1)² + 4 = 0, so (x + 1)² = 2.', explain:'−2(x + 1)² = −4 gives (x + 1)² = 2, so x + 1 = ±√2 and x = −1 ± √2. The x-intercepts are −1 + √2 and −1 − √2.'},
+    {src:'Guide #35', q:'Find the vertex of y = x² + 2x − 8.', type:'input', accept:['(-1,-9)','(-1, -9)','-1,-9'], hint:'x = −b/(2a) = −1, then plug x = −1 back in.', explain:'At x = −1: y = 1 − 2 − 8 = −9. Vertex (−1, −9).'},
+    {src:'Guide #35', q:'For y = x² + 2x − 8, does the function have a maximum or a minimum, and what is its value?', type:'choice', choices:['Minimum of −9','Maximum of −9','Minimum of −1','Maximum of 9'], answer:0, hint:'a = 1 is positive, so the parabola opens up.', explain:'It opens upward, so the vertex value −9 is a minimum.'},
+    {src:'Guide #35', q:'What is the range of y = x² + 2x − 8?', type:'choice', choices:['[−9, ∞)','(−∞, −9]','[−1, ∞)','All real numbers'], answer:0, hint:'The range starts at the vertex y-value and goes the way the parabola opens.', explain:'Minimum value −9 and opens up, so the range is [−9, ∞).'},
+    {src:'Guide #35', q:'Find the x-intercepts of y = x² + 2x − 8. Give both answers separated by a comma, smaller first.', type:'input', accept:['-4,2','-4, 2','2,-4','2, -4'], hint:'Set y = 0 and factor: (x + 4)(x − 2) = 0.', explain:'x² + 2x − 8 = (x + 4)(x − 2), so x = −4 or x = 2. The x-intercepts are −4 and 2.'},
+    {src:'Guide #35', q:'Find the y-intercept of y = x² + 2x − 8.', type:'input', accept:['-8','y=-8'], hint:'Set x = 0.', explain:'When x = 0, y = −8, so the y-intercept is −8.'},
+    {src:'Guide #35', q:'Find the axis of symmetry of y = x² + 2x − 8.', type:'input', accept:['x=-1','x = -1','-1'], hint:'The axis is the vertical line through the vertex: x = −b/(2a) = −2/2.', explain:'x = −b/(2a) = −1, so the axis of symmetry is x = −1.'},
+    {src:'Guide #35', q:'What is the domain of y = x² + 2x − 8?', type:'choice', choices:['All real numbers','[−9, ∞)','(−∞, −9]','[−1, ∞)'], answer:0, hint:'A polynomial accepts every real number as an input.', explain:'There is no root, fraction, or log restricting the input, so the domain is all real numbers.'}
+  ],
+  check:[
+    {q:'Find the axis of symmetry of f(x) = (x − 3)² − 5.', type:'input', accept:['x=3','x = 3','3'], hint:'The axis is the vertical line through the vertex.', explain:'Vertex (3, −5), so the axis of symmetry is x = 3.'},
+    {q:'Find the x-intercepts of y = x² − 9. Give both, separated by a comma, smaller first.', type:'input', accept:['-3,3','-3, 3','3,-3'], hint:'x² = 9.', explain:'(x − 3)(x + 3) = 0, so x = −3 and x = 3.'},
+    {q:'A parabola has vertex (2, 7) and a = −1. What is its maximum value?', type:'input', accept:['7'], hint:'With a < 0 the vertex is the top of the graph.', explain:'The maximum value is the y-coordinate of the vertex, 7.'}
+  ]},
+{ id:'poly-rat-graph', num:11, group:1, motif:'flower', title:'Graphing Polynomials & Rational Functions',
+  desc:'Zeros and their behavior, end behavior, intercepts, vertical and horizontal asymptotes, and domain.',
+  learn:{ idea:'Zeros come from the factors. At a zero of odd multiplicity the graph crosses the axis; at even multiplicity it touches and turns around. End behavior follows the leading term: degree and sign decide where the ends go. For rational functions, a vertical asymptote sits where the denominator is zero (after canceling), and the horizontal asymptote compares degrees: top smaller gives y = 0, equal degrees gives the ratio of leading coefficients, top bigger gives none.',
+    steps:['Factor and list the zeros with their multiplicities.','Use the leading term for end behavior.','Rational: set the denominator to zero for vertical asymptotes and domain exclusions.','Compare degrees for the horizontal asymptote, then find intercepts.'],
+    example:'<div class="mathblock">f(x) = (x − 2)/(x + 3)\nx-intercept: x − 2 = 0 → x = 2\ny-intercept: f(0) = −2/3\nVertical asymptote: x = −3\nHorizontal asymptote: degrees equal → y = 1/1 = 1</div>',
+    watch:'A hole and an asymptote are different things. If a factor cancels, that x-value is a hole, not an asymptote. If it stays in the denominator, it is an asymptote.'},
+  practice:[
+    {src:'Guide #21', q:'For f(x) = −3x²(x + 2)(x + 1), which zeros does the graph cross, and which does it only touch?', type:'choice', choices:['Crosses at −2 and −1, touches at 0','Touches at −2 and −1, crosses at 0','Crosses at all three','Touches at all three'], answer:0, hint:'x² has multiplicity 2 (even). The other factors have multiplicity 1 (odd).', explain:'Even multiplicity touches and turns; odd multiplicity crosses. So it touches at 0 and crosses at −2 and −1.'},
+    {src:'Guide #21', q:'For f(x) = −3x²(x + 2)(x + 1), describe the end behavior.', type:'choice', choices:['Both ends go to −∞','Both ends go to +∞','Left −∞, right +∞','Left +∞, right −∞'], answer:0, hint:'The degree is 4 (even) and the leading coefficient is negative.', explain:'Degree 4 with a negative leading coefficient: both ends point down, to −∞.'},
+    {src:'Guide #22', q:'Find the vertical and horizontal asymptotes of f(x) = (x − 2)/(x + 3).', type:'choice', choices:['VA x = −3, HA y = 1','VA x = 3, HA y = 1','VA x = −3, HA y = 0','VA x = 2, HA y = 1'], answer:0, hint:'Denominator zero gives the VA. Equal degrees give HA = ratio of leading coefficients.', explain:'x + 3 = 0 at x = −3. Both degrees are 1, so HA is y = 1/1 = 1.'},
+    {src:'Guide #22', q:'Find the x-intercept of f(x) = (x − 2)/(x + 3).', type:'input', accept:['2','x=2'], hint:'An x-intercept is where the numerator is zero.', explain:'Set the numerator x − 2 = 0, so x = 2. The x-intercept is 2 (the point (2, 0)).'},
+    {src:'Guide #41b', q:'Find the domain of f(x) = (2x + 3)/(6x² + 17x + 5). Which x-values are excluded?', type:'choice', choices:['x = −1/3 and x = −5/2','x = 1/3 and x = 5/2','x = −3 and x = −5','x = −2 and x = −5/6'], answer:0, hint:'Factor the denominator: 6x² + 17x + 5 = (3x + 1)(2x + 5).', explain:'(3x + 1)(2x + 5) = 0 gives x = −1/3 and x = −5/2. The domain is all reals except those two.'},
+    {src:'Guide #41a', q:'Find the domain of f(x) = √(6x − 4).', type:'choice', choices:['[2/3, ∞)','(−∞, 2/3]','[−2/3, ∞)','All real numbers'], answer:0, hint:'The inside of a square root must be ≥ 0.', explain:'6x − 4 ≥ 0 gives x ≥ 2/3, so the domain is [2/3, ∞).'}
+  ],
+  check:[
+    {q:'Find the horizontal asymptote of f(x) = (3x + 1)/(6x − 2).', type:'input', accept:['y=1/2','y = 1/2','1/2','y=0.5'], hint:'Equal degrees: divide the leading coefficients, 3/6.', explain:'y = 3/6 = 1/2.'},
+    {q:'Find the y-intercept of f(x) = (x − 2)/(x + 3). Give it as a fraction.', type:'input', accept:['-2/3'], hint:'f(0) = (0 − 2)/(0 + 3).', explain:'f(0) = −2/3.'},
+    {q:'A polynomial has degree 5 and a positive leading coefficient. What is its end behavior?', type:'choice', choices:['Left −∞, right +∞','Left +∞, right −∞','Both ends +∞','Both ends −∞'], answer:0, hint:'Odd degree means the ends go in opposite directions.', explain:'Odd degree, positive leading coefficient: as x → −∞ the graph falls, and as x → +∞ it rises.'}
+  ]},
+{ id:'poly-zeros', num:12, group:2, motif:'coral', title:'Polynomials: Synthetic Division, Factors & Zeros',
+  desc:'Synthetic division, the Remainder and Factor Theorems, and finding every zero to factor completely.',
+  learn:{ idea:'Synthetic division divides by (x − c) using only the coefficients. The last number is the remainder, and by the Remainder Theorem it equals f(c). If the remainder is 0, then c is a zero and (x − c) is a factor. Strategy: test likely zeros (factors of the constant over factors of the leading coefficient), divide synthetically, and keep going until the polynomial is quadratic, then factor or use the formula.',
+    steps:['List the coefficients, filling in 0 for any missing power.','Bring down the first coefficient, multiply by c, add, repeat.','Read the quotient from the row and the remainder from the last box.','Remainder 0 means a factor. Repeat on the quotient to find the rest.'],
+    example:'<div class="mathblock">f(x) = 2x³ − 3x² − 5x + 6. Test x = 1:\n1 | 2  −3  −5   6\n       2  −1  −6\n    2  −1  −6   0   ← remainder 0, so (x − 1) is a factor\nQuotient 2x² − x − 6 = (2x + 3)(x − 2)\nZeros: 1, 2, −3/2. f(x) = (x − 1)(x − 2)(2x + 3)</div>',
+    watch:'Missing powers need a 0 in the coefficient row. Dividing x³ − 8 with the row 1, 8 skips a place and ruins every number after it. The row is 1, 0, 0, −8.'},
+  practice:[
+    {src:'Guide #37', q:'Find all zeros of f(x) = 2x³ − 3x² − 5x + 6.', type:'choice', choices:['1, 2, −3/2','1, −2, 3/2','−1, 2, 3','1, 2, 3'], answer:0, hint:'Test x = 1 first with synthetic division. The quotient is 2x² − x − 6.', explain:'x = 1 gives remainder 0. The quotient 2x² − x − 6 factors as (2x + 3)(x − 2), giving zeros 2 and −3/2.'},
+    {src:'Guide #37', q:'Factor f(x) = 2x³ − 3x² − 5x + 6 into linear factors.', type:'choice', choices:['(x − 1)(x − 2)(2x + 3)','(x + 1)(x − 2)(2x + 3)','(x − 1)(x + 2)(2x − 3)','(x − 1)(x − 2)(x + 3)'], answer:0, hint:'One factor per zero: 1, 2, and −3/2. The zero −3/2 comes from the factor (2x + 3).', explain:'Zeros 1, 2, −3/2 give factors (x − 1), (x − 2), and (2x + 3).'},
+    {src:'Practice', q:'Use synthetic division to divide x³ − 2x² − 5x + 6 by (x − 1). What is the remainder?', type:'input', accept:['0'], hint:'Row: 1, −2, −5, 6 with c = 1. Bring down 1, multiply, add, repeat.', explain:'The synthetic row ends in 0, so the remainder is 0 and (x − 1) is a factor. The quotient is x² − x − 6.'},
+    {src:'Practice', q:'Divide x³ + 4x² − 3x − 6 by (x + 1) synthetically. What is the remainder?', type:'input', accept:['0','-0'], hint:'c = −1, because the divisor is (x − (−1)).', explain:'Bring down 1; 1·(−1) = −1, add to 4 → 3; 3·(−1) = −3, add to −3 → −6; −6·(−1) = 6, add to −6 → 0. Remainder 0.'},
+    {src:'Practice', q:'Using the Remainder Theorem, find f(−2) for f(x) = x³ + 3x² − x + 4 without plugging in directly. (Synthetic division with c = −2 gives the answer.)', type:'input', accept:['10'], hint:'Row: 1, 3, −1, 4 with c = −2.', explain:'Bring down 1; add −2 → 1; add −2 → −3; add 6 → 10. So f(−2) = 10.'}
+  ],
+  check:[
+    {q:'If synthetic division of f(x) by (x − 5) gives remainder 0, what do you know?', type:'choice', choices:['x = 5 is a zero and (x − 5) is a factor','f(5) = 0 is false','5 is the degree','Nothing, remainders do not matter'], answer:0, hint:'That is exactly the Factor Theorem.', explain:'Remainder 0 means f(5) = 0, so 5 is a zero and (x − 5) is a factor.'},
+    {q:'Divide x² + 5x + 6 by (x + 2) synthetically. What is the quotient?', type:'choice', choices:['x + 3','x + 2','x − 3','x + 6'], answer:0, hint:'c = −2. Row: 1, 5, 6.', explain:'Bring down 1; add −2 → 3; add −6 → 0. Quotient x + 3, remainder 0.'},
+    {q:'Which of these is a possible rational zero of 2x³ + x − 5? (factors of the constant over factors of the leading coefficient)', type:'choice', choices:['5/2','2/5','3','5/3'], answer:0, hint:'Constant factors: 1, 5. Leading coefficient factors: 1, 2.', explain:'Possible zeros are ±1, ±5, ±1/2, ±5/2. Only 5/2 is on that list.'}
+  ]},
+{ id:'inverse-comp', num:13, group:2, motif:'flower', title:'Inverse Functions, Composition & Difference Quotient',
+  desc:'Build (f ∘ g)(x) in the right order, undo a function to find its inverse, and simplify [f(a + h) − f(a)] / h.',
+  learn:{ idea:'Composition (f ∘ g)(x) means f(g(x)): the inside function goes first. Read it right to left. An inverse undoes the function: write y = f(x), swap x and y, then solve for y. The difference quotient [f(a + h) − f(a)] / h measures the average rate of change, and the h in the denominator has to cancel out after simplifying.',
+    steps:['Composition: substitute the whole inside function into the outside one, then simplify.','Inverse: replace f(x) with y, swap x and y, solve for y, and rename it f⁻¹(x).','Check an inverse by composing: f(f⁻¹(x)) should give back x.','Difference quotient: compute f(a + h) and f(a) separately, subtract, then divide by h and cancel.'],
+    example:'<div class="mathblock">f(x) = x² + 3 and g(x) = x − 2\n(f ∘ g)(x) = (x − 2)² + 3 = x² − 4x + 7\n(g ∘ f)(x) = (x² + 3) − 2 = x² + 1\nOrder matters: the two answers are different.</div>',
+    watch:'(f ∘ g) and (g ∘ f) are almost never the same. If your two answers match, you probably substituted in the same order twice.'},
+  practice:[
+    {src:'Guide #36a', q:'Given f(x) = x² + 3 and g(x) = x − 2, find and simplify (f ∘ g)(x).', type:'choice', choices:['x² − 4x + 7','x² + 1','x² − 4x + 3','x² − 2'], answer:0, hint:'Put g inside f: (x − 2)² + 3, then expand the square.', explain:'(x − 2)² + 3 = x² − 4x + 4 + 3 = x² − 4x + 7.'},
+    {src:'Guide #36b', q:'With the same f and g, find and simplify (g ∘ f)(x).', type:'choice', choices:['x² + 1','x² − 4x + 7','x² + 3','x² − 1'], answer:0, hint:'Now f goes inside g: take x² + 3 and subtract 2.', explain:'g(f(x)) = (x² + 3) − 2 = x² + 1.'},
+    {src:'Guide #24', q:'Find the inverse of f(x) = (x − 2)³ + 1.', type:'choice', choices:['f⁻¹(x) = ∛(x − 1) + 2','f⁻¹(x) = ∛(x + 1) − 2','f⁻¹(x) = (x − 1)³ + 2','f⁻¹(x) = ∛(x − 2) + 1'], answer:0, hint:'Swap and solve: x = (y − 2)³ + 1. Subtract 1, take the cube root, add 2.', explain:'x − 1 = (y − 2)³, so y = ∛(x − 1) + 2. Each step of f is undone in reverse order.'},
+    {src:'Guide #42', q:'For f(x) = 3x² + 5x, find and simplify the difference quotient [f(a + h) − f(a)] / h.', type:'choice', choices:['6a + 3h + 5','6a + 5','3a + 3h + 5','6a + 3h'], answer:0, hint:'f(a + h) = 3(a + h)² + 5(a + h) = 3a² + 6ah + 3h² + 5a + 5h. Subtract f(a), then divide by h.', explain:'The numerator becomes 6ah + 3h² + 5h. Factoring out h and canceling gives 6a + 3h + 5.'},
+    {src:'Practice', q:'Find the inverse of f(x) = 2x − 6.', type:'choice', choices:['f⁻¹(x) = (x + 6)/2','f⁻¹(x) = (x − 6)/2','f⁻¹(x) = 2x + 6','f⁻¹(x) = x/2 − 6'], answer:0, hint:'x = 2y − 6. Solve for y.', explain:'x + 6 = 2y, so y = (x + 6)/2.'}
+  ],
+  check:[
+    {q:'Given f(x) = x + 4 and g(x) = 3x, find (f ∘ g)(2).', type:'input', accept:['10'], hint:'Work from the inside out: g(2) first, then f of that.', explain:'g(2) = 6, and f(6) = 10.'},
+    {q:'Which pair really are inverses of each other?', type:'choice', choices:['f(x) = x³ and f⁻¹(x) = ∛x','f(x) = x + 5 and f⁻¹(x) = x + 5','f(x) = 2x and f⁻¹(x) = 2x','f(x) = x² and f⁻¹(x) = √x for all real x'], answer:0, hint:'An inverse has to undo the original exactly.', explain:'Cubing and cube root undo each other. Note x² has no inverse over all real numbers because it is not one-to-one.'},
+    {q:'For f(x) = 4x − 1, what is f⁻¹(7)? (Find x so that f(x) = 7.)', type:'input', accept:['2'], hint:'4x − 1 = 7.', explain:'4x = 8, so x = 2. That means f⁻¹(7) = 2.'}
+  ]},
+{ id:'systems', num:14, group:2, motif:'umbrella', title:'Systems: Linear, Non-Linear & Cramer\u2019s Rule',
+  desc:'Elimination and substitution for two or three variables, systems with curves, and determinants as a solving tool.',
+  learn:{ idea:'For linear systems, eliminate one variable at a time until one equation has one unknown, then work backwards. For non-linear systems, subtract or substitute to kill the squared terms first. Cramer\u2019s Rule solves a 2×2 system with determinants: x = D_x / D and y = D_y / D, where D is the determinant of the coefficient matrix and D_x, D_y replace one column with the constants.',
+    steps:['Linear: add or subtract equations to eliminate a variable. Repeat until one variable is alone.','Back-substitute to find the others, then check in an original equation.','Non-linear: eliminate the squared terms first; what remains is usually simple.','Cramer: compute D. If D = 0, the rule does not apply (no solution or infinitely many).'],
+    example:'<div class="mathblock">x + y + z = −2,  x − y + 2z = 2,  4x + y + z = −11\nThird minus first: 3x = −9, so x = −3\nThen y + z = 1 and −y + 2z = 5. Adding: 3z = 6, z = 2, y = −1\nSolution: (−3, −1, 2)</div>',
+    watch:'In non-linear systems there is often more than one solution point. Stopping at the first one you find loses the rest. With x = ±4 and y = ±3, all four combinations count.'},
+  practice:[
+    {src:'Guide #29', q:'Solve the system: x + y + z = −2; x − y + 2z = 2; 4x + y + z = −11. Give the solution as (x, y, z).', type:'choice', choices:['(−3, −1, 2)','(−3, 1, −2)','(3, −1, 2)','(−1, −3, 2)'], answer:0, hint:'Subtract the first equation from the third to get x by itself.', explain:'Third minus first gives 3x = −9, so x = −3. Then y + z = 1 and −y + 2z = 5 give z = 2 and y = −1.'},
+    {src:'Guide #30', q:'Solve the non-linear system: 2x² − 2y² = 14 and 2x² + 4y² = 68. How many solution points are there?', type:'choice', choices:['Four: (±4, ±3)','Two: (4, 3) and (−4, −3)','One: (4, 3)','None'], answer:0, hint:'Subtract the equations to eliminate x². You should get 6y² = 54.', explain:'Subtracting gives 6y² = 54, so y = ±3. Then x² = 16, so x = ±4. Every combination works: four points.'},
+    {src:'Practice (Cramer)', q:'Use Cramer\u2019s Rule on: 2x + y = 5 and x − 3y = −1. First, what is D, the determinant of the coefficient matrix?', type:'input', accept:['-7'], hint:'D = (2)(−3) − (1)(1).', explain:'D = −6 − 1 = −7.'},
+    {src:'Practice (Cramer)', q:'For the same system, D_x = −14 and D_y = −7. What is the solution (x, y)?', type:'choice', choices:['(2, 1)','(−2, −1)','(1, 2)','(2, −1)'], answer:0, hint:'x = D_x / D and y = D_y / D.', explain:'x = −14 / −7 = 2 and y = −7 / −7 = 1. Check: 2(2) + 1 = 5 and 2 − 3 = −1. Both work.'},
+    {src:'Practice', q:'Solve by elimination: 3x + 2y = 16 and 5x − 2y = 8. Give the solution as (x, y).', type:'input', accept:['(3,3.5)','(3, 3.5)','(3,7/2)'], hint:'The y terms cancel if you add the equations.', explain:'Adding gives 8x = 24, so x = 3. Then 9 + 2y = 16, so y = 3.5.'}
+  ],
+  check:[
+    {q:'Solve: x + y = 10 and x − y = 4. Give the solution as (x, y).', type:'input', accept:['(7,3)','(7, 3)'], hint:'Add the two equations.', explain:'2x = 14, so x = 7, and then y = 3.'},
+    {q:'A system has D = 0 in Cramer\u2019s Rule. What does that mean?', type:'choice', choices:['Cramer\u2019s Rule cannot be used; the system has no solution or infinitely many','x = 0 and y = 0','The system has exactly one solution','D was computed wrong'], answer:0, hint:'You would be dividing by D.', explain:'Dividing by zero is impossible, so the rule fails. The lines are parallel or the same line.'},
+    {q:'Solve the non-linear system: x² + y² = 25 and y = x + 1. One solution has x = 3. What is the other x-value?', type:'input', accept:['-4','x=-4'], hint:'Substitute: x² + (x + 1)² = 25 gives 2x² + 2x − 24 = 0.', explain:'x² + x − 12 = 0 factors to (x − 3)(x + 4) = 0, so the other x is −4 (with y = −3).'}
+  ]},
+{ id:'matrices', num:15, group:2, motif:'star', title:'Matrices: Add, Subtract, Multiply & Determinant',
+  desc:'Size rules everything: same size to add or subtract, inner dimensions must match to multiply, and the 2×2 determinant is ad − bc.',
+  learn:{ idea:'Add and subtract entry by entry, and only with matrices of the same size. Scalar multiplication multiplies every entry. For a product AB, the number of columns of A must equal the number of rows of B, and each entry is a row of A dotted with a column of B. Matrix multiplication is not commutative: AB and BA can differ, and one of them may not even exist. The determinant of [[a, b], [c, d]] is ad − bc.',
+    steps:['Check sizes before doing any arithmetic.','Add, subtract, or scale entry by entry.','Multiply row by column: multiply across, add the products.','Determinant of a 2×2: multiply the main diagonal, subtract the other diagonal.'],
+    example:'<div class="mathblock">A = [[−1, 3], [1, 6]] and B = [[0, −2, 7], [1, −3, 2]]\ndet A = (−1)(6) − (3)(1) = −9\nAB is 2×3: [[3, −7, −1], [6, −20, 19]]\nBA does not exist: B has 3 columns, A has 2 rows.</div>',
+    watch:'Always check whether a product exists before computing it. "Multiply if possible" is in the problem because sometimes the answer is that it cannot be done.'},
+  practice:[
+    {src:'Guide #31', q:'Find the determinant of A = [[−1, 3], [1, 6]].', type:'input', accept:['-9'], hint:'det = ad − bc = (−1)(6) − (3)(1).', explain:'−6 − 3 = −9.'},
+    {src:'Guide #32', q:'With A = [[−1, 3], [1, 6]] and B = [[0, −2, 7], [1, −3, 2]], find the full matrix AB.', type:'choice', choices:['[[3, −7, −1], [6, −20, 19]]','[[3, −7, −1], [6, 20, 19]]','[[−3, −7, −1], [6, −20, 19]]','[[3, 7, −1], [6, −20, −19]]'], answer:0, hint:'Multiply each row of A by each column of B. Top-left: (−1)(0) + (3)(1) = 3. Top-middle: (−1)(−2) + (3)(−3) = −7.', explain:'Row 1 of A times the columns of B gives 3, −7, −1. Row 2 of A times the columns of B gives 6, −20, 19. So AB = [[3, −7, −1], [6, −20, 19]].'},
+    {src:'Guide #33', q:'Can BA be computed for the same A and B?', type:'choice', choices:['No: B has 3 columns but A has only 2 rows','Yes, it is 3×2','Yes, it is 2×2','Yes, and it equals AB'], answer:0, hint:'For BA, the inner numbers are B\u2019s columns and A\u2019s rows. They must match.', explain:'B is 2×3 and A is 2×2. The inner dimensions 3 and 2 do not match, so BA is not possible.'},
+    {src:'Guide #34', q:'Find the full matrix −2A for A = [[−1, 3], [1, 6]].', type:'choice', choices:['[[2, −6], [−2, −12]]','[[−2, 6], [2, 12]]','[[2, −6], [−2, 12]]','[[2, 6], [−2, −12]]'], answer:0, hint:'Multiply every entry by −2: −2·(−1) = 2, −2·3 = −6, −2·1 = −2, −2·6 = −12.', explain:'Multiplying each entry by −2 gives −2A = [[2, −6], [−2, −12]].'},
+    {src:'Practice', q:'Add: [[2, −1], [0, 5]] + [[3, 4], [−2, 1]]. What is the top-right entry of the sum?', type:'input', accept:['3'], hint:'Entry by entry: −1 + 4.', explain:'−1 + 4 = 3. The full sum is [[5, 3], [−2, 6]].'}
+  ],
+  check:[
+    {q:'Find the determinant of [[4, 2], [3, 5]].', type:'input', accept:['14'], hint:'(4)(5) − (2)(3).', explain:'20 − 6 = 14.'},
+    {q:'A is 3×2 and B is 2×4. What size is AB, if it exists?', type:'choice', choices:['3×4','2×2','4×3','It does not exist'], answer:0, hint:'The inner 2s match and cancel; the outer numbers give the size.', explain:'AB exists and is 3×4.'},
+    {q:'Subtract: [[5, 1], [2, 2]] − [[1, 1], [2, 0]]. What is the bottom-right entry?', type:'input', accept:['2'], hint:'2 − 0.', explain:'The difference is [[4, 0], [0, 2]], so the bottom-right entry is 2.'}
+  ]},
+{ id:'explog-apps', num:16, group:3, motif:'sun', title:'Exponential & Log Applications',
+  desc:'Expand and condense logarithms, growth models, compound interest, and direct and inverse variation.',
+  learn:{ idea:'Log rules mirror exponent rules: log(AB) = log A + log B, log(A/B) = log A − log B, and log(A^n) = n log A. Expanding pulls a log apart; condensing runs the rules backwards into one log. Growth uses A = Pe^(rt) or A = P(1 + r/n)^(nt) for interest compounded n times a year. Variation: "directly as T and inversely as P" means V = kT/P, and you find k from the given values first.',
+    steps:['Expand: handle products, then quotients, then powers, in that order.','Condense: turn coefficients into exponents first, then combine.','Interest and growth: name P, r, n, t before touching the formula. Rates go in as decimals.','Variation: write the equation with k, solve for k from the known values, then answer the question.'],
+    example:'<div class="mathblock">V varies directly as T and inversely as P: V = kT/P\n65 = k(100)/20 gives k = 13\nNew volume: V = 13(160)/25 = 83.2 in³</div>',
+    watch:'Percentages must become decimals inside the formulas. 5% is 0.05. Using 5 instead of 0.05 is the fastest way to get an answer that is off by a factor of 100.'},
+  practice:[
+    {src:'Guide #25', q:'V varies directly as T and inversely as P. V = 65.0 when T = 100 and P = 20. Find V when T = 160 and P = 25. Round to the nearest tenth.', type:'input', accept:['83.2'], hint:'k = VP/T = 65 · 20 / 100 = 13. Then V = 13 · 160 / 25.', explain:'k = 13, so V = 13(160)/25 = 2080/25 = 83.2 in³.'},
+    {src:'Guide #26a', q:'A town\u2019s population is P(t) = 38,600e^(0.036t). To the nearest tenth of a year, how long until it reaches 60,000?', type:'input', accept:['12.3','12.3 years'], hint:'60000/38600 = e^(0.036t). Take ln of both sides.', explain:'t = ln(60000/38600) / 0.036 ≈ 0.4413 / 0.036 ≈ 12.3 years.'},
+    {src:'Guide #26b', q:'A city had 22,345 people in 2010 and 31,437 in 2015, growing exponentially. Which is closest to the projected 2025 population?', type:'choice', choices:['About 62,200','About 44,500','About 53,000','About 71,800'], answer:0, hint:'The 5-year growth factor is 31437/22345 ≈ 1.407. From 2015 to 2025 is two more 5-year periods.', explain:'Each 5 years multiplies the population by about 1.407. 2025 is three periods after 2010: 22,345 · 1.407³ ≈ 62,200.'},
+    {src:'Guide #27', q:'Find the future value of $3,933 invested for 4 years at 5% compounded quarterly. Round to the nearest penny.', type:'choice', choices:['$4,797.83','$4,800.36','$4,785.10','$5,693.40'], answer:0, hint:'A = 3933(1 + 0.05/4)^(4·4). Quarterly means n = 4.', explain:'A = 3933(1.0125)^16 ≈ 3933 · 1.21989 ≈ $4,797.83.'},
+    {src:'Guide #28', q:'How many years for $12,600 to grow to $18,800 at 5% compounded monthly? Round to the nearest tenth.', type:'input', accept:['8.0','8','8.0 years'], hint:'18800 = 12600(1 + 0.05/12)^(12t). Divide, take ln, and solve for t.', explain:'ln(18800/12600) ≈ 0.4000 and 12 · ln(1.004167) ≈ 0.04990, so t ≈ 0.4000/0.04990 ≈ 8.0 years.'},
+    {src:'Guide #43', q:'Expand: log₂( x⁹ · √y / (2z³) ). Write it as a sum and difference of logs.', type:'choice', choices:['9 log₂x + (1/2) log₂y − 3 log₂z − 1','9 log₂x + log₂y − 3 log₂z','9 log₂x + (1/2) log₂y − 3 log₂z + 1','(9 log₂x + (1/2) log₂y) / (3 log₂z)'], answer:0, hint:'√y = y^(1/2). The 2 in the denominator becomes log₂2 = 1, subtracted.', explain:'log₂(x⁹) + log₂(√y) − log₂(2) − log₂(z³) = 9 log₂x + (1/2) log₂y − 1 − 3 log₂z, written in order as 9 log₂x + (1/2) log₂y − 3 log₂z − 1.'},
+    {src:'Guide #44', q:'Condense: (1/2) log₂x + 4 log₂y − 3 log₂z into a single logarithm.', type:'choice', choices:['log₂(√x · y⁴ / z³)','log₂(x y⁴ z³ / 2)','log₂(√x + y⁴ − z³)','log₂(√(x y⁴) / z³)'], answer:0, hint:'Coefficients become exponents first: 1/2 means a square root. Plus combines on top, minus goes to the bottom.', explain:'log₂(x^(1/2)) + log₂(y⁴) − log₂(z³) = log₂(√x · y⁴ / z³).'}
+  ],
+  check:[
+    {q:'Expand: log(100x).', type:'choice', choices:['2 + log x','100 + log x','2 log x','log 100x cannot expand'], answer:0, hint:'log(100) = 2 because 10² = 100.', explain:'log(100x) = log 100 + log x = 2 + log x.'},
+    {q:'Find the future value of $1,000 for 3 years at 6% compounded annually.', type:'choice', choices:['$1,191.02','$1,180.00','$1,060.00','$1,191.20'], answer:0, hint:'A = 1000(1.06)³.', explain:'(1.06)³ = 1.191016, so A ≈ $1,191.02.'},
+    {q:'y varies inversely as x. y = 12 when x = 3. Find y when x = 9.', type:'input', accept:['4','y=4'], hint:'k = xy = 36. Then y = 36/x.', explain:'k = 36, so y = 36/9 = 4.'}
+  ]},
+{ id:'word', num:17, group:3, motif:'palm', title:'Word Problems: Mixture, Motion & Quadratics',
+  desc:'Turn the story into a table, write one equation, and answer the question that was actually asked.',
+  learn:{ idea:'Most of these problems are one equation wearing a story. Mixture: amount × percent, before and after, and the totals have to match. Motion: distance = rate × time, and when two people move toward each other their distances add up to the total. Quadratic stories usually ask for a maximum (the vertex) or a time when something hits a value (solve the equation).',
+    steps:['Name the unknown with a letter and write down what it means in words.','Build a small table: for mixtures, amount and percent; for motion, rate, time, distance.','Write the equation the table gives you and solve it.','Check that the answer fits the story: positive, reasonable size, and answering the question asked.'],
+    example:'<div class="mathblock">How much pure acid goes into 9 gal of 50% solution\nto make an 80% solution?\nx(1.00) + 9(0.50) = 0.80(x + 9)\nx + 4.5 = 0.8x + 7.2  →  0.2x = 2.7  →  x = 13.5 gal</div>',
+    watch:'In mixture problems the final amount is the sum of what you started with and what you added. Writing 0.80(9) instead of 0.80(x + 9) is the classic mistake.'},
+  practice:[
+    {src:'Guide #38', q:'Jill is 20 km from Joe. Both walk toward each other at the same time. Jill walks 1.5 km/h and they meet in 5 hours. How fast was Joe walking, in km/h?', type:'input', accept:['2.5','2.5 km/h'], hint:'In 5 hours Jill covers 7.5 km. Joe covers the rest.', explain:'Together they close 20 km in 5 hours, a combined 4 km/h. Joe\u2019s speed is 4 − 1.5 = 2.5 km/h.'},
+    {src:'Guide #39', q:'How much pure acid should be mixed with 9 gallons of a 50% acid solution to get an 80% solution? Answer in gallons.', type:'input', accept:['13.5','13.5 gal','13.5 gallons'], hint:'x + 0.5(9) = 0.8(x + 9).', explain:'x + 4.5 = 0.8x + 7.2, so 0.2x = 2.7 and x = 13.5 gallons.'},
+    {src:'Practice', q:'How many liters of a 20% salt solution must be added to 10 liters of a 50% solution to make a 30% solution?', type:'input', accept:['20','20 liters','20 l'], hint:'0.2x + 0.5(10) = 0.3(x + 10).', explain:'0.2x + 5 = 0.3x + 3, so 2 = 0.1x and x = 20 liters.'},
+    {src:'Practice', q:'A ball is thrown up with height h(t) = −16t² + 48t + 4 feet. What is its maximum height, in feet?', type:'input', accept:['40','40 ft','40 feet'], hint:'The vertex is at t = −b/(2a) = 48/32 = 1.5 seconds.', explain:'h(1.5) = −16(2.25) + 48(1.5) + 4 = −36 + 72 + 4 = 40 feet.'},
+    {src:'Practice', q:'Two cars start 300 miles apart and drive toward each other. One goes 55 mph, the other 45 mph. In how many hours do they meet?', type:'input', accept:['3','3 hours','3 h'], hint:'Their speeds add: together they close 100 miles per hour.', explain:'300 / (55 + 45) = 300/100 = 3 hours.'}
+  ],
+  check:[
+    {q:'A rectangle has length 3 more than its width and area 40. What is the width?', type:'input', accept:['5'], hint:'w(w + 3) = 40. One factor pair of 40 differs by 3.', explain:'w² + 3w − 40 = 0 factors to (w + 8)(w − 5) = 0. Width must be positive: 5.'},
+    {q:'Coffee worth $8/lb is mixed with coffee worth $5/lb to make 30 lb worth $6/lb. How many pounds of the $8 coffee are used?', type:'input', accept:['10','10 lb','10 pounds'], hint:'8x + 5(30 − x) = 6(30).', explain:'8x + 150 − 5x = 180, so 3x = 30 and x = 10 lb.'},
+    {q:'A train travels 240 miles at a steady speed. If it had gone 8 mph faster, the trip would have taken 1 hour less. Which equation models this?', type:'choice', choices:['240/x − 240/(x + 8) = 1','240x − 240(x + 8) = 1','x/240 − (x + 8)/240 = 1','240/x + 240/(x + 8) = 1'], answer:0, hint:'Time is distance over rate. Slower time minus faster time is 1 hour.', explain:'Time at speed x is 240/x; at x + 8 it is 240/(x + 8). The difference is 1 hour. (Solving gives x = 40 mph.)'}
+  ]},
+{ id:'sequences', num:18, group:3, motif:'shell', title:'Sequences & Series',
+  desc:'Find terms from a formula, tell arithmetic from geometric, and evaluate sums written with Σ.',
+  learn:{ idea:'A sequence is a list made by a rule a_n. Plug in n = 1, 2, 3, ... to get the terms. Arithmetic sequences add the same difference d each time; geometric sequences multiply by the same ratio r. A series is a sum of terms. Σ notation gives the rule, the starting value of the index below, and the stopping value above.',
+    steps:['Terms: substitute n starting at 1 unless the problem says otherwise.','Arithmetic or geometric: check differences first, then ratios.','a_n for arithmetic: a_1 + (n − 1)d. For geometric: a_1 · r^(n − 1).','Σ sums: write out each term from the start index to the stop index and add them.'],
+    example:'<div class="mathblock">a_n = n² − n\nn = 1: 0    n = 2: 2    n = 3: 6    n = 4: 12    n = 5: 20\nFirst five terms: 0, 2, 6, 12, 20</div>',
+    watch:'Start at the index the problem gives you. A Σ from k = 2 does not include a k = 1 term, and a sequence problem asking for the "first five terms" starts at n = 1, not n = 0.'},
+  practice:[
+    {src:'Guide #45', q:'Find the first five terms of a_n = n² − n. List them separated by commas.', type:'input', accept:['0,2,6,12,20','0, 2, 6, 12, 20'], hint:'Plug in n = 1 through 5.', explain:'1 − 1 = 0; 4 − 2 = 2; 9 − 3 = 6; 16 − 4 = 12; 25 − 5 = 20.'},
+    {src:'Guide #46', q:'Evaluate the sum: Σ from k = 2 to 5 of (k² − 2).', type:'input', accept:['46'], hint:'Terms for k = 2, 3, 4, 5 are 2² − 2, 3² − 2, 4² − 2, 5² − 2.', explain:'(4 − 2) + (9 − 2) + (16 − 2) + (25 − 2) = 2 + 7 + 14 + 23 = 46.'},
+    {src:'Practice', q:'Is 4, 7, 10, 13, ... arithmetic or geometric, and what comes next?', type:'choice', choices:['Arithmetic, next is 16','Geometric, next is 16','Arithmetic, next is 17','Geometric, next is 20'], answer:0, hint:'Look at the differences between terms.', explain:'Each term adds 3, so it is arithmetic and the next term is 16.'},
+    {src:'Practice', q:'Find the 6th term of the geometric sequence 3, 6, 12, 24, ...', type:'input', accept:['96'], hint:'The ratio is 2. a_6 = 3 · 2⁵.', explain:'3 · 32 = 96.'},
+    {src:'Practice', q:'Evaluate: Σ from k = 1 to 4 of 2k.', type:'input', accept:['20'], hint:'Terms are 2, 4, 6, 8.', explain:'2 + 4 + 6 + 8 = 20.'}
+  ],
+  check:[
+    {q:'Find a_1 for the arithmetic sequence with a_5 = 20 and d = 3.', type:'input', accept:['8'], hint:'a_5 = a_1 + 4d.', explain:'a_1 = 20 − 4(3) = 8.'},
+    {q:'What is the common ratio of 5, −15, 45, −135, ...?', type:'input', accept:['-3','r=-3'], hint:'Divide any term by the one before it.', explain:'−15/5 = −3.'},
+    {q:'Evaluate: Σ from k = 0 to 3 of k².', type:'input', accept:['14'], hint:'This one starts at k = 0: 0 + 1 + 4 + 9.', explain:'0² + 1² + 2² + 3² = 0 + 1 + 4 + 9 = 14.'}
+  ]}
+];
+
+/* ---------- Interactive Graph Labs: sliders move the graph live ---------- */
+var GX = 160, GY = 120, GS = 16;
+function gx(x){ return GX + x*GS; }
+function gy(y){ return GY - y*GS; }
+function fmtN(n){ if(Math.abs(n - Math.round(n)) < 1e-9) return String(Math.round(n)); return String(Math.round(n*100)/100); }
+function fmtSigned(n){ return (n > 0 ? '+ ' + fmtN(n) : (n < 0 ? '− ' + fmtN(-n) : '+ 0')); }
+function gridSVG(){
+  var s = '<defs><clipPath id="labclip"><rect x="4" y="4" width="312" height="232"/></clipPath></defs>';
+  for(var i=-9;i<=9;i++){ s += '<line x1="'+gx(i)+'" y1="6" x2="'+gx(i)+'" y2="234" stroke="#DCE7ED" stroke-width="'+(i===0?1.4:0.6)+'"/>'; }
+  for(var j=-7;j<=7;j++){ s += '<line x1="6" y1="'+gy(j)+'" x2="314" y2="'+gy(j)+'" stroke="#DCE7ED" stroke-width="'+(j===0?1.4:0.6)+'"/>'; }
+  return s;
+}
+function samplePath(fn, x0, x1, step){
+  var d = '', pen = false;
+  for(var x=x0; x<=x1+1e-9; x+=step){
+    var y = fn(x);
+    if(isFinite(y) && y >= -8.5 && y <= 8.5){ d += (pen ? ' L' : 'M') + gx(x).toFixed(1) + ' ' + gy(y).toFixed(1); pen = true; }
+    else pen = false;
+  }
+  return d;
+}
+function sliderCtl(id, label, min, max, step, val, suffix){
+  return '<div class="ctl"><label for="'+id+'">'+label+' <output id="'+id+'Out">'+fmtN(val)+(suffix||'')+'</output></label>'
+    + '<input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"></div>';
+}
+function labShell(title, desc){
+  return '<div class="lab"><div class="labtag">Move it · Graph lab</div><h4>'+title+'</h4><p class="labdesc">'+desc+'</p>'
+    + '<div class="labgrid"><div class="labgraph"><svg viewBox="0 0 320 240" role="img" aria-label="Live graph"></svg></div>'
+    + '<div><div class="labcontrols"></div><div class="labeq" style="margin-top:12px"></div><p class="labnote"></p></div></div></div>';
+}
+function wireLabBase(panel, draw){
+  var svg = panel.querySelector('.labgraph svg'), eq = panel.querySelector('.labeq'), note = panel.querySelector('.labnote');
+  function update(){
+    var vals = {};
+    panel.querySelectorAll('input[type="range"]').forEach(function(r){
+      vals[r.id] = parseFloat(r.value);
+      var out = document.getElementById(r.id+'Out'); if(out) out.textContent = fmtN(vals[r.id]);
+    });
+    panel.querySelectorAll('.seg').forEach(function(seg){ vals[seg.getAttribute('data-seg')] = seg.getAttribute('data-val'); });
+    var res = draw(vals);
+    svg.innerHTML = (res.noGrid ? '' : gridSVG()) + '<g clip-path="url(#labclip)">' + res.svg + '</g>';
+    eq.innerHTML = res.eq; if(note) note.innerHTML = res.note || '';
+  }
+  panel.querySelectorAll('input[type="range"]').forEach(function(r){ r.addEventListener('input', update); });
+  panel.querySelectorAll('.seg button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var seg = this.parentElement;
+      seg.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      this.setAttribute('aria-pressed','true'); seg.setAttribute('data-val', this.getAttribute('data-v')); update();
+    });
+  });
+  update();
+}
+var LAB_FOR = { 'lines':'line', 'quad-graph':'quad', 'parents':'parent', 'circles':'circle', 'inequalities':'ineq', 'poly-rat-graph':'rational', 'explog-apps':'exp', 'explog-eq':'exp' };
+function labHTML(topicId){
+  var kind = LAB_FOR[topicId]; if(!kind) return '';
+  if(kind==='line') return labShell('Drag the slope and the intercept', 'Move m and b and watch the line tilt and slide in real time. Set m = −2 and b = 3, then read both intercepts straight off the picture before you check the numbers.');
+  if(kind==='quad') return labShell('Drag the vertex around', 'This is y = a(x − h)² + k. Move h and k to carry the vertex, then change a: negative flips the parabola, bigger |a| squeezes it.');
+  if(kind==='parent') return labShell('Transform a parent function', 'Pick a parent, then shift it with h and k. Notice: (x − h) moves right when h is positive — the opposite of the sign most people guess.');
+  if(kind==='circle') return labShell('Drag a circle by its center and radius', 'This is (x − h)² + (y − k)² = r². Slide h, k and r and watch the equation rewrite itself. The center takes the opposite signs from the parentheses.');
+  if(kind==='ineq') return labShell('Build the answer on a number line', 'Choose a boundary and a direction. The shaded side is the answer set, and the interval notation updates with it.');
+  if(kind==='rational') return labShell('Move the asymptote', 'This is f(x) = (x − 2)/(x − a). Slide a and the vertical asymptote (dashed) travels with it. The graph never touches that line — or x = 2 on the x-axis side, where the numerator is zero.');
+  if(kind==='exp') return labShell('Stretch an exponential', 'This is f(x) = bˣ + k. Change the base b and the graph steepens or decays; k slides the whole curve and drags its horizontal asymptote (dashed) with it.');
+  return '';
+}
+function setupLab(t, panel){
+  var lab = panel.querySelector('.lab'); if(!lab) return;
+  var kind = LAB_FOR[t.id]; if(!kind) return;
+  var controls = lab.querySelector('.labcontrols');
+  if(kind==='line'){
+    controls.innerHTML = sliderCtl('labM','Slope m',-3,3,0.5,1) + sliderCtl('labB','y-intercept b',-5,5,0.5,1);
+    wireLabBase(lab, function(v){
+      var m=v.labM, b=v.labB;
+      var eq = 'y = ' + fmtN(m) + 'x ' + fmtSigned(b);
+      var note = 'y-intercept: (0, ' + fmtN(b) + '). ' + (m !== 0 ? 'x-intercept: set y = 0 → x = ' + fmtN(-b/m) + '.' : 'The line is horizontal — no x-intercept unless b = 0.');
+      return { svg:'<path d="M'+gx(-10)+' '+gy(m*-10+b)+' L'+gx(10)+' '+gy(m*10+b)+'" stroke="#16324A" stroke-width="2.4" fill="none"/><circle cx="'+gx(0)+'" cy="'+gy(b)+'" r="4" fill="#6E9BB0"/>', eq:eq, note:note };
+    });
+  } else if(kind==='quad'){
+    controls.innerHTML = sliderCtl('labA','a (opens up / down, width)',-2,2,0.5,1) + sliderCtl('labH','h (vertex left / right)',-4,4,1,0) + sliderCtl('labK','k (vertex down / up)',-5,5,1,0);
+    wireLabBase(lab, function(v){
+      var a=v.labA, h=v.labH, k=v.labK;
+      var d = samplePath(function(x){ return a*(x-h)*(x-h)+k; }, -9, 9, 0.2);
+      return { svg:'<path d="'+d+'" stroke="#16324A" stroke-width="2.4" fill="none"/><circle cx="'+gx(h)+'" cy="'+gy(k)+'" r="4.5" fill="#6E9BB0"/><line x1="'+gx(h)+'" y1="8" x2="'+gx(h)+'" y2="232" stroke="#6E9BB0" stroke-width="1" stroke-dasharray="4 4"/>',
+        eq:'y = ' + fmtN(a) + '(x ' + fmtSigned(-h) + ')² ' + fmtSigned(k),
+        note:'Vertex: (' + fmtN(h) + ', ' + fmtN(k) + ') · Axis of symmetry: x = ' + fmtN(h) + ' (dashed). ' + (a>0 ? 'It is a minimum because a is positive.' : (a<0 ? 'It is a maximum because a is negative.' : 'When a = 0 the function is constant, y = ' + fmtN(k) + ' — neither a maximum nor a minimum.')) };
+    });
+  } else if(kind==='parent'){
+    controls.innerHTML = '<div class="ctl"><label>Parent function</label><div class="seg" data-seg="parent" data-val="quad"><button type="button" data-v="quad" aria-pressed="true">x²</button><button type="button" data-v="abs" aria-pressed="false">|x|</button><button type="button" data-v="sqrt" aria-pressed="false">√x</button><button type="button" data-v="cubic" aria-pressed="false">x³</button></div></div>'
+      + sliderCtl('labH','Shift h (right + / left −)',-4,4,1,0) + sliderCtl('labK','Shift k (up + / down −)',-4,4,1,0)
+      + '<div class="ctl"><label>Flip over the x-axis?</label><div class="seg" data-seg="flip" data-val="1"><button type="button" data-v="1" aria-pressed="true">No flip</button><button type="button" data-v="-1" aria-pressed="false">Flipped</button></div></div>';
+    wireLabBase(lab, function(v){
+      var h=v.labH, k=v.labK, s=parseFloat(v.flip||'1'), p=v.parent||'quad';
+      var base = { quad:function(x){return x*x;}, abs:function(x){return Math.abs(x);}, sqrt:function(x){return x<0?NaN:Math.sqrt(x);}, cubic:function(x){return x*x*x;} }[p];
+      var d = samplePath(function(x){ return s*base(x-h)+k; }, -9, 9, 0.2);
+      var startX = p==='sqrt' ? h : h;
+      return { svg:'<path d="'+d+'" stroke="#16324A" stroke-width="2.4" fill="none"/><circle cx="'+gx(startX)+'" cy="'+gy(k + (p==='sqrt'?0:0))+'" r="4.5" fill="#6E9BB0"/>',
+        eq:'y = ' + (s<0?'−':'') + ({quad:'(x ',abs:'|x ',sqrt:'√(x ',cubic:'(x '}[p]) + fmtSigned(-h) + ({quad:')² ',abs:'| ',sqrt:') ',cubic:')³ '}[p]) + fmtSigned(k),
+        note:'The key point of the parent moved to (' + fmtN(h) + ', ' + fmtN(k) + '). ' + (p==='sqrt' ? 'Domain starts at x = ' + fmtN(h) + '.' : 'Read the new vertex / corner off the dot.') };
+    });
+  } else if(kind==='circle'){
+    controls.innerHTML = sliderCtl('labH','Center h',-4,4,1,0) + sliderCtl('labK','Center k',-3,3,1,0) + sliderCtl('labR','Radius r',1,5,0.5,3);
+    wireLabBase(lab, function(v){
+      return { svg:'<circle cx="'+gx(v.labH)+'" cy="'+gy(v.labK)+'" r="'+(v.labR*GS)+'" stroke="#16324A" stroke-width="2.4" fill="rgba(110,155,176,.12)"/><circle cx="'+gx(v.labH)+'" cy="'+gy(v.labK)+'" r="4.5" fill="#6E9BB0"/>',
+        eq:'(x ' + fmtSigned(-v.labH) + ')² + (y ' + fmtSigned(-v.labK) + ')² = ' + fmtN(v.labR*v.labR),
+        note:'Center: (' + fmtN(v.labH) + ', ' + fmtN(v.labK) + ') · Radius: ' + fmtN(v.labR) + '. The right side is r² = ' + fmtN(v.labR*v.labR) + ', not r.' };
+    });
+  } else if(kind==='ineq'){
+    controls.innerHTML = sliderCtl('labA','Boundary a',-5,5,1,2)
+      + '<div class="ctl"><label>Direction</label><div class="seg" data-seg="dir" data-val="less"><button type="button" data-v="less" aria-pressed="true">x &lt; a (shade left)</button><button type="button" data-v="greater" aria-pressed="false">x &gt; a (shade right)</button><button type="button" data-v="between" aria-pressed="false">−a &lt; x &lt; a</button></div></div>'
+      + '<div class="ctl"><label>Endpoint</label><div class="seg" data-seg="incl" data-val="open"><button type="button" data-v="open" aria-pressed="true">Not included ( )</button><button type="button" data-v="closed" aria-pressed="false">Included [ ]</button></div></div>';
+    wireLabBase(lab, function(v){
+      var a=v.labA, incl=v.incl==='closed', L=16, R=304, Y0=120, X=function(x){ return gx(x); };
+      var svg='';
+      for(var i=-5;i<=5;i++){ svg+='<line x1="'+X(i)+'" y1="'+(Y0-6)+'" x2="'+X(i)+'" y2="'+(Y0+6)+'" stroke="#16324A" stroke-width="1"/><text x="'+X(i)+'" y="'+(Y0+24)+'" font-size="11" text-anchor="middle" fill="#5C6D78" font-family="monospace">'+i+'</text>'; }
+      svg+='<line x1="'+L+'" y1="'+Y0+'" x2="'+R+'" y2="'+Y0+'" stroke="#16324A" stroke-width="1.6"/>';
+      var shade='', dot='';
+      var circ=function(x){ return '<circle cx="'+X(x)+'" cy="'+Y0+'" r="6" fill="'+(incl?'#16324A':'#FFFFFF')+'" stroke="#16324A" stroke-width="2"/>'; };
+      if(v.dir==='less'){ shade='<rect x="'+L+'" y="'+(Y0-8)+'" width="'+(X(a)-L)+'" height="16" fill="rgba(110,155,176,.35)"/>'; dot=circ(a); }
+      else if(v.dir==='greater'){ shade='<rect x="'+X(a)+'" y="'+(Y0-8)+'" width="'+(R-X(a))+'" height="16" fill="rgba(110,155,176,.35)"/>'; dot=circ(a); }
+      else { shade='<rect x="'+X(-Math.abs(a))+'" y="'+(Y0-8)+'" width="'+(X(Math.abs(a))-X(-Math.abs(a)))+'" height="16" fill="rgba(110,155,176,.35)"/>'; dot=circ(-Math.abs(a))+circ(Math.abs(a)); }
+      var lb=incl?'[':'(', rb=incl?']':')';
+      var interval = v.dir==='less' ? '(−∞, '+fmtN(a)+rb : (v.dir==='greater' ? lb+fmtN(a)+', ∞)' : '('+fmtN(-Math.abs(a))+', '+fmtN(Math.abs(a))+')');
+      if(v.dir==='between' && incl) interval='['+fmtN(-Math.abs(a))+', '+fmtN(Math.abs(a))+']';
+      return { noGrid:true, svg:shade+svg+dot, eq:'Interval notation: ' + interval, note:'This picture is what |x| &lt; a and |x| &gt; a are really asking about: one shaded stretch in the middle, or two shaded tails outside. An open dot means the endpoint itself is not included; a filled dot means it is.' };
+    });
+  } else if(kind==='rational'){
+    controls.innerHTML = sliderCtl('labA','a — denominator zero',-3,3,1,-3);
+    wireLabBase(lab, function(v){
+      var a=v.labA;
+      var d1=samplePath(function(x){ return (x-2)/(x-a); }, -9, a-0.08, 0.15);
+      var d2=samplePath(function(x){ return (x-2)/(x-a); }, a+0.08, 9, 0.15);
+      return { svg:'<line x1="'+gx(a)+'" y1="8" x2="'+gx(a)+'" y2="232" stroke="#9F2F2D" stroke-width="1.2" stroke-dasharray="5 4"/><line x1="8" y1="'+gy(1)+'" x2="312" y2="'+gy(1)+'" stroke="#6E9BB0" stroke-width="1.2" stroke-dasharray="5 4"/><path d="'+d1+'" stroke="#16324A" stroke-width="2.2" fill="none"/><path d="'+d2+'" stroke="#16324A" stroke-width="2.2" fill="none"/>',
+        eq:'f(x) = (x − 2) / (x ' + fmtSigned(-a) + ')',
+        note: a===2 ? 'When a = 2, f(x) = (x − 2)/(x − 2) = 1 for every x except 2. The graph is the horizontal line y = 1 with a hole at x = 2, and it has no x-intercept.' : 'Vertical asymptote: x = ' + fmtN(a) + ' (red dashed). Horizontal asymptote: y = 1 (degrees are equal). x-intercept: x = 2.' };
+    });
+  } else if(kind==='exp'){
+    controls.innerHTML = '<div class="ctl"><label>Base b</label><div class="seg" data-seg="base" data-val="2"><button type="button" data-v="0.5" aria-pressed="false">1/2 (decay)</button><button type="button" data-v="2" aria-pressed="true">2</button><button type="button" data-v="3" aria-pressed="false">3</button></div></div>' + sliderCtl('labK','Shift k (asymptote height)',-4,3,1,0);
+    wireLabBase(lab, function(v){
+      var b=parseFloat(v.base||'2'), k=v.labK;
+      var d=samplePath(function(x){ return Math.pow(b,x)+k; }, -9, 9, 0.2);
+      return { svg:'<line x1="8" y1="'+gy(k)+'" x2="312" y2="'+gy(k)+'" stroke="#6E9BB0" stroke-width="1.2" stroke-dasharray="5 4"/><path d="'+d+'" stroke="#16324A" stroke-width="2.4" fill="none"/><circle cx="'+gx(0)+'" cy="'+gy(1+k)+'" r="4.5" fill="#6E9BB0"/>',
+        eq:'f(x) = ' + (b===0.5?'(1/2)':fmtN(b)) + 'ˣ ' + fmtSigned(k),
+        note:'Horizontal asymptote: y = ' + fmtN(k) + ' (dashed). y-intercept: (0, ' + fmtN(1+k) + ') — the dot. ' + (b<1 ? 'With b = 1/2 the curve decays to the right.' : 'Bigger base, steeper climb.') };
+    });
+  }
+}
+
+/* ---------- Interactive Drag-the-pieces exercises ---------- */
+var DRAG_FILL = {
+  'lines': { problem:'Guide #12 — Line through (3, 9) and (5, −4)', template:['y = ','{s}',' x + ','{s}'], tiles:['−13/2','57/2','13/2','−2/13'], correct:['−13/2','57/2'], explain:'m = (−4 − 9)/(5 − 3) = −13/2, and b = 57/2 from plugging (3, 9) into y = mx + b.' },
+  'quadratic': { problem:'Factor: x² − 5x + 6 = (x − □)(x − □)', template:['(x − ','{s}',') (x − ','{s}',')'], tiles:['2','3','5','6'], correct:['2','3'], unordered:true, explain:'2 and 3 multiply to 6 and add to 5, so the zeros are x = 2 and x = 3 (either order works).' },
+  'circles': { problem:'Guide #11 — x² + y² + 8x − 10y − 8 = 0 becomes (x + 4)² + (y − 5)² = 49', template:['Center (','{s}',', ','{s}',') · radius ','{s}'], tiles:['−4','5','7','4','49'], correct:['−4','5','7'], explain:'Completing the square gives center (−4, 5), and r = √49 = 7 — the radius is the square root of the right side.' },
+  'inequalities': { problem:'Solve: |x − 2| < 5', template:['{s}',' < x < ','{s}'], tiles:['−3','7','3','−7'], correct:['−3','7'], explain:'−5 < x − 2 < 5, then add 2 everywhere: −3 < x < 7, written (−3, 7).' },
+  'matrices': { problem:'Guide #31 — det [[−1, 3], [1, 6]] = (−1)(6) − (□)(□)', template:['det = (−1)(6) − (','{s}',')(','{s}',') = −9'], tiles:['3','1','−1','6'], correct:['3','1'], unordered:true, explain:'ad − bc: the off-diagonal entries are 3 and 1, so det = −6 − 3 = −9.' },
+  'inverse-comp': { problem:'Find the inverse of f(x) = 2x − 6: f⁻¹(x) = (x + □) / □', template:['f⁻¹(x) = (x + ','{s}',') / ','{s}'], tiles:['6','2','−6','3'], correct:['6','2'], explain:'Swap x and y: x = 2y − 6, so 2y = x + 6 and y = (x + 6)/2. Each step is undone in reverse.' },
+  'explog-apps': { problem:'Guide #43 — Expand log₂( x⁹ · √y / (2z³) )', template:['{s}',' log₂x + (','{s}',') log₂y − ','{s}',' log₂z − ','{s}'], tiles:['9','1/2','3','1','2','6'], correct:['9','1/2','3','1'], explain:'Powers come down as coefficients: x⁹ gives 9, √y = y^(1/2) gives 1/2, and z³ gives 3. The factor 2 in the denominator gives −log₂2 = −1.' },
+  'sequences': { problem:'Guide #45 — a_n = n² − n. Drag the 2nd and 4th terms into place: 0, □, 6, □, 20', template:['0, ','{s}',', 6, ','{s}',', 20'], tiles:['2','12','4','8'], correct:['2','12'], explain:'n = 2: 4 − 2 = 2. n = 4: 16 − 4 = 12.' }
+};
+function dragFillHTML(t){
+  var def = DRAG_FILL[t.id]; if(!def) return '';
+  var slots = '';
+  def.template.forEach(function(part){ slots += (part === '{s}') ? '<span class="dslot" data-slot tabindex="0">drop here</span>' : '<span>'+part+'</span>'; });
+  var tiles = '';
+  def.tiles.forEach(function(tile, i){ tiles += '<button type="button" class="dtile" draggable="true" data-tile="'+i+'">'+tile+'</button>'; });
+  return '<div class="dragcard" data-dragfill><div class="labtag">Drag it · Build the answer</div><h4>Drag the pieces into the blanks</h4>'
+    + '<p class="ddesc">Tap a piece, then tap a blank — or drag it with the mouse. Tap a filled blank to send its piece back.</p>'
+    + '<p class="dproblem">'+def.problem+'</p><div class="dslots">'+slots+'</div><div class="dtray">'+tiles+'</div>'
+    + '<div class="qactions"><button type="button" class="btn checkdrag">Check my build</button><button type="button" class="btn ghost resetdrag">Start over</button></div>'
+    + '<div class="feedback" aria-live="polite"></div></div>';
+}
+function dragOrderHTML(t){
+  var steps = t.learn.steps;
+  var order = steps.map(function(_, i){ return i; });
+  /* deterministic shuffle: reverse, then rotate by topic number so it never starts solved */
+  order.reverse(); var rot = (t.num % (steps.length - 1)) + 1; order = order.slice(rot).concat(order.slice(0, rot));
+  if(order.every(function(v, i){ return v === i; })) order.reverse();
+  var slots = '';
+  steps.forEach(function(_, i){ slots += '<div class="dstepnum">Step ' + (i+1) + '</div><span class="dslot block" data-slot tabindex="0">drop a step here</span>'; });
+  var tiles = '';
+  order.forEach(function(si){ tiles += '<button type="button" class="dtile step" draggable="true" data-tile="'+si+'">'+steps[si]+'</button>'; });
+  return '<div class="dragcard" data-dragorder><div class="labtag">Drag it · Put it in order</div><h4>Drag the steps into the right order</h4>'
+    + '<p class="ddesc">These are the steps from the lesson, shuffled. Tap a step, then tap its place — or drag it. Getting the order right is most of the method.</p>'
+    + '<div class="dslots vertical">'+slots+'</div><div class="dtray">'+tiles+'</div>'
+    + '<div class="qactions"><button type="button" class="btn checkdrag">Check my order</button><button type="button" class="btn ghost resetdrag">Start over</button></div>'
+    + '<div class="feedback" aria-live="polite"></div></div>';
+}
+function wireDragCard(t, card, isOrder){
+  var slots = Array.prototype.slice.call(card.querySelectorAll('.dslot'));
+  var tiles = Array.prototype.slice.call(card.querySelectorAll('.dtile'));
+  var fb = card.querySelector('.feedback');
+  var placed = slots.map(function(){ return null; });
+  var selected = null;
+  function tileText(tile){ return tile.textContent; }
+  function refresh(){
+    tiles.forEach(function(tile){
+      var used = placed.some(function(p){ return p === tile; });
+      tile.classList.toggle('used', used);
+      tile.classList.toggle('selected', tile === selected);
+    });
+    slots.forEach(function(slot, i){
+      slot.classList.remove('right','wrongslot');
+      if(placed[i]){ slot.textContent = tileText(placed[i]); slot.classList.add('filled'); }
+      else { slot.textContent = isOrder ? 'drop a step here' : 'drop here'; slot.classList.remove('filled'); }
+    });
+  }
+  function place(tile, si){
+    var prev = placed.indexOf(tile); if(prev >= 0) placed[prev] = null;
+    if(placed[si]) placed[si] = null;
+    placed[si] = tile; selected = null; refresh();
+  }
+  tiles.forEach(function(tile){
+    tile.addEventListener('click', function(){ selected = (selected === tile) ? null : tile; refresh(); });
+    tile.addEventListener('dragstart', function(e){ selected = tile; if(e.dataTransfer) e.dataTransfer.setData('text/plain', tile.getAttribute('data-tile')); });
+  });
+  slots.forEach(function(slot, si){
+    slot.addEventListener('click', function(){
+      if(selected) place(selected, si);
+      else if(placed[si]){ placed[si] = null; refresh(); }
+    });
+    slot.addEventListener('dragover', function(e){ e.preventDefault(); slot.classList.add('over'); });
+    slot.addEventListener('dragleave', function(){ slot.classList.remove('over'); });
+    slot.addEventListener('drop', function(e){ e.preventDefault(); slot.classList.remove('over'); if(selected) place(selected, si); });
+  });
+  card.querySelector('.resetdrag').addEventListener('click', function(){
+    placed = slots.map(function(){ return null; }); selected = null; fb.className = 'feedback'; fb.innerHTML = ''; refresh();
+  });
+  card.querySelector('.checkdrag').addEventListener('click', function(){
+    var ok = true;
+    if(isOrder){
+      slots.forEach(function(slot, i){
+        var good = placed[i] && parseInt(placed[i].getAttribute('data-tile'), 10) === i;
+        slot.classList.toggle('right', !!good); slot.classList.toggle('wrongslot', !good); if(!good) ok = false;
+      });
+      fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+      fb.innerHTML = ok ? '<p><strong>Correct order.</strong></p><p>That sequence is the whole method for this topic. If you can rebuild it from memory, the problems below are just arithmetic.</p>'
+        : '<p><strong>Not yet.</strong></p><p>The green steps are in the right place. Send the red ones back to the tray and think about what has to happen first — you cannot divide by the coefficient before the variable terms are together, for example.</p>';
+    } else {
+      var def = DRAG_FILL[t.id];
+      var got = placed.map(function(p){ return p ? tileText(p) : null; });
+      var correct = def.correct;
+      var match = def.unordered
+        ? (got.slice().sort().join('|') === correct.slice().sort().join('|') && got.every(function(g){ return g !== null; }))
+        : got.every(function(g, i){ return g === correct[i]; });
+      ok = match;
+      slots.forEach(function(slot, i){
+        var good = def.unordered ? (placed[i] && correct.indexOf(got[i]) >= 0) : (got[i] === correct[i]);
+        slot.classList.toggle('right', !!good); slot.classList.toggle('wrongslot', !good);
+      });
+      fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+      fb.innerHTML = ok ? '<p><strong>Correct.</strong></p><p>' + def.explain + '</p>'
+        : '<p><strong>Not yet.</strong></p><p>' + def.explain + '</p><p>Read that, fix the red blanks, and check again.</p>';
+    }
+    if(ok){ state.answers[t.id + ':drag' + (isOrder ? ':order' : ':fill')] = true; saveState(); renderHome(); }
+  });
+  refresh();
+}
+
+/* ---------- Groups ---------- */
+var GROUPS = [
+  { title:'Equations & Inequalities', desc:'Solving for the unknown, one kind of equation at a time.' },
+  { title:'Lines, Circles & Graphing', desc:'Equations you can draw, and what the picture tells you.' },
+  { title:'Polynomials, Systems & Matrices', desc:'Structure problems: factors, inverses, and several equations at once.' },
+  { title:'Applications', desc:'The same algebra inside growth, money, mixtures, and lists of numbers.' }
+];
+
+/* ---------- State (persisted in this browser) ---------- */
+var STORAGE_KEY = 'college-algebra-final-exam-review:v1';
+var state = { answers:{}, lastTopic:null, currentTopic:null, currentTab:'learn' };
+function saveState(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ answers: state.answers, lastTopic: state.lastTopic }));
+  }catch(e){ /* storage unavailable (private mode, file restrictions) — keep working in memory */ }
+}
+function loadState(){
+  try{
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return;
+    var saved = JSON.parse(raw);
+    if(saved && saved.answers && typeof saved.answers === 'object') state.answers = saved.answers;
+    if(saved && typeof saved.lastTopic === 'string') state.lastTopic = saved.lastTopic;
+  }catch(e){ /* corrupted or unavailable storage — start fresh in memory */ }
+}
+loadState();
+
+function norm(s){ return String(s).toLowerCase().replace(/\s+/g,'').replace(/−/g,'-').replace(/∞/g,'infinity'); }
+function dragCountFor(t){ return DRAG_FILL[t.id] ? 2 : 1; }
+function topicTotal(t){ return t.practice.length + t.check.length + dragCountFor(t); }
+function totalQuestions(){ var n=0; TOPICS.forEach(function(t){ n += topicTotal(t); }); return n; }
+function topicDone(t){ var n=0; t.practice.forEach(function(q,i){ if(state.answers[t.id+':p:'+i]) n++; }); t.check.forEach(function(q,i){ if(state.answers[t.id+':c:'+i]) n++; }); if(state.answers[t.id+':drag:order']) n++; if(DRAG_FILL[t.id] && state.answers[t.id+':drag:fill']) n++; return n; }
+function overallDone(){ var n=0; TOPICS.forEach(function(t){ n += topicDone(t); }); return n; }
+
+/* ---------- Home rendering ---------- */
+function renderHome(){
+  var total = totalQuestions(), done = overallDone();
+  var pct = total ? Math.round(done/total*100) : 0;
+  document.getElementById('overallPct').textContent = pct + '%';
+  document.getElementById('overallLbl').textContent = done + ' of ' + total + ' questions answered correctly';
+  document.getElementById('overallBar').style.width = pct + '%';
+  document.getElementById('overallBarWrap').setAttribute('aria-valuenow', pct);
+  var cb = document.getElementById('continueBtn');
+  if(state.lastTopic){ cb.classList.remove('hidden'); } else { cb.classList.add('hidden'); }
+
+  var html = '';
+  GROUPS.forEach(function(g, gi){
+    html += '<section class="group"><h2>' + g.title + '</h2><p class="gdesc">' + g.desc + '</p><div class="grid">';
+    TOPICS.forEach(function(t){
+      if(t.group !== gi) return;
+      var tot = topicTotal(t), dn = topicDone(t);
+      var tpct = tot ? Math.round(dn/tot*100) : 0;
+      var status = dn === 0 ? 'Not started' : (dn === tot ? 'Done' : 'In progress');
+      html += '<button type="button" class="tcard" data-open="' + t.id + '">'
+        + '<span class="motif">' + (MOTIFS[t.motif] || '') + '</span>'
+        + '<span class="num">Topic ' + t.num + ' · ' + tot + ' questions</span>'
+        + '<h3>' + t.title + '</h3><p>' + t.desc + '</p>'
+        + '<div class="tbar"><div style="width:' + tpct + '%"></div></div>'
+        + '<div class="tmeta"><span>' + dn + ' / ' + tot + ' correct</span><span class="status' + (dn===tot && tot>0 ? ' done' : '') + '">' + status + '</span></div>'
+        + '</button>';
+    });
+    html += '</div></section>';
+  });
+  var wrap = document.getElementById('groups');
+  wrap.innerHTML = html;
+  var cards = wrap.querySelectorAll('[data-open]');
+  for(var i=0;i<cards.length;i++){ cards[i].addEventListener('click', function(){ openTopic(this.getAttribute('data-open')); }); }
+  renderIndex();
+  applySearch();
+}
+
+/* ---------- Search + side index ---------- */
+var SEARCH_ALIASES = {
+  'linear':'ecuacion lineal ecuaciones lineales fracciones despejar',
+  'quadratic':'cuadratica cuadratico formula general discriminante complejo imaginario',
+  'abs-eq':'valor absoluto ecuaciones distancia',
+  'radical':'raiz cuadrada cubica radical radicales extranea',
+  'explog-eq':'exponencial logaritmica logaritmos ecuaciones ln log',
+  'inequalities':'desigualdades desigualdad intervalo valor absoluto intervalos',
+  'lines':'rectas recta pendiente intercepto paralela perpendicular distancia punto',
+  'circles':'circulo circulos centro radio completar cuadrado',
+  'parents':'funciones padre transformaciones desplazamiento dominio rango vertice',
+  'quad-graph':'parabola graficar cuadratica vertice eje simetria interceptos maximo minimo',
+  'poly-rat-graph':'polinomios racionales asintotas ceros grafica dominio',
+  'poly-zeros':'polinomios division sintetica factores ceros residuo',
+  'inverse-comp':'inversa inversas composicion cociente diferencia funcion',
+  'systems':'sistemas cramer lineal no lineal eliminacion sustitucion determinantes',
+  'matrices':'matrices matriz suma resta multiplicar determinante',
+  'explog-apps':'exponencial log aplicaciones interes compuesto crecimiento variacion expandir condensar',
+  'word':'problemas mezcla movimiento cuadratica historia planteamiento',
+  'sequences':'sucesiones sucesion series serie aritmetica geometrica sigma terminos'
+};
+var searchQuery = '';
+function normSearch(s){
+  return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
+}
+function topicMatches(t, q){
+  if(!q) return true;
+  var hay = normSearch(t.title + ' ' + t.desc + ' ' + (GROUPS[t.group] ? GROUPS[t.group].title : '') + ' ' + (SEARCH_ALIASES[t.id] || '') + ' tema ' + t.num);
+  var parts = normSearch(q).split(' ').filter(Boolean);
+  return parts.every(function(p){ return hay.indexOf(p) >= 0; });
+}
+function applySearch(){
+  var q = searchQuery;
+  var input = document.getElementById('searchInput');
+  var clearBtn = document.getElementById('searchClear');
+  var meta = document.getElementById('searchMeta');
+  var noRes = document.getElementById('noResults');
+  if(clearBtn) clearBtn.classList.toggle('show', !!q);
+  var visible = 0;
+  TOPICS.forEach(function(t){
+    var card = document.querySelector('.tcard[data-open="' + t.id + '"]');
+    if(!card) return;
+    var show = topicMatches(t, q);
+    card.classList.toggle('hidden', !show);
+    if(show) visible++;
+  });
+  document.querySelectorAll('#groups .group').forEach(function(sec){
+    var any = sec.querySelectorAll('.tcard:not(.hidden)').length > 0;
+    sec.classList.toggle('hidden', !any);
+  });
+  if(meta){
+    if(q){ meta.textContent = visible === 1 ? '1 tema coincide con “' + input.value.trim() + '”' : visible + ' temas coinciden con “' + input.value.trim() + '”'; meta.classList.remove('hidden'); }
+    else meta.classList.add('hidden');
+  }
+  if(noRes) noRes.classList.toggle('hidden', !(q && visible === 0));
+}
+function renderIndex(){
+  var listEl = document.getElementById('indexList');
+  if(!listEl) return;
+  var iq = document.getElementById('indexSearchInput') ? document.getElementById('indexSearchInput').value : '';
+  var q = iq || searchQuery;
+  var html = '', anyTotal = false;
+  GROUPS.forEach(function(g, gi){
+    var items = '';
+    TOPICS.forEach(function(t){
+      if(t.group !== gi) return;
+      if(!topicMatches(t, q)) return;
+      anyTotal = true;
+      var tot = topicTotal(t), dn = topicDone(t);
+      var status = dn === 0 ? 'Sin empezar' : (dn === tot ? 'Terminado' : 'En progreso');
+      items += '<button type="button" class="indexitem' + (state.currentTopic === t.id ? ' active' : '') + '" data-index-open="' + t.id + '">'
+        + '<span class="indexnum">' + t.num + '</span>'
+        + '<span class="indexmain"><strong>' + t.title + '</strong><span>' + t.desc + '</span></span>'
+        + '<span class="indexprog"><b>' + dn + '/' + tot + '</b><span>' + status + '</span></span>'
+        + '</button>';
+    });
+    if(items) html += '<div class="indexgroup"><h3>' + g.title + '</h3>' + items + '</div>';
+  });
+  if(!anyTotal) html = '<div class="indexempty">Ningún tema coincide con esa búsqueda.<br>Borra el filtro para ver los 18 temas.</div>';
+  listEl.innerHTML = html;
+  listEl.querySelectorAll('[data-index-open]').forEach(function(btn){
+    btn.addEventListener('click', function(){ closeIndex(); openTopic(this.getAttribute('data-index-open')); });
+  });
+}
+function openIndex(){
+  var d = document.getElementById('indexDrawer'), b = document.getElementById('indexBackdrop');
+  renderIndex();
+  d.classList.add('open'); b.classList.add('open'); d.setAttribute('aria-hidden','false');
+  document.body.classList.add('draweropen');
+  var inp = document.getElementById('indexSearchInput'); if(inp) setTimeout(function(){ inp.focus(); }, 80);
+}
+function closeIndex(){
+  var d = document.getElementById('indexDrawer'), b = document.getElementById('indexBackdrop');
+  if(!d) return;
+  d.classList.remove('open'); b.classList.remove('open'); d.setAttribute('aria-hidden','true');
+  document.body.classList.remove('draweropen');
+}
+
+/* ---------- Topic rendering ---------- */
+function findTopic(id){ for(var i=0;i<TOPICS.length;i++){ if(TOPICS[i].id===id) return TOPICS[i]; } return null; }
+
+function openTopic(id){
+  var t = findTopic(id); if(!t) return;
+  state.currentTopic = id; state.lastTopic = id; state.currentTab = 'learn'; saveState();
+  document.getElementById('homeView').classList.add('hidden');
+  document.getElementById('topicView').classList.remove('hidden');
+  document.getElementById('tNum').textContent = 'Topic ' + t.num + ' of 18 · ' + GROUPS[t.group].title;
+  document.getElementById('tTitle').textContent = t.title;
+  document.getElementById('tDesc').textContent = t.desc;
+  renderLearn(t); renderQuestions(t, 'practice'); renderQuestions(t, 'check');
+  setTab('learn');
+  window.scrollTo(0,0);
+}
+function goHome(){
+  document.getElementById('topicView').classList.add('hidden');
+  document.getElementById('homeView').classList.remove('hidden');
+  renderHome();
+  window.scrollTo(0,0);
+}
+function setTab(name){
+  state.currentTab = name;
+  ['learn','practice','check'].forEach(function(n){
+    document.getElementById('tab-'+n).setAttribute('aria-selected', n===name ? 'true' : 'false');
+    document.getElementById('panel-'+n).classList.toggle('hidden', n!==name);
+  });
+}
+function renderLearn(t){
+  var L = t.learn;
+  var steps = '';
+  L.steps.forEach(function(s){ steps += '<li>' + s + '</li>'; });
+  document.getElementById('panel-learn').innerHTML =
+    '<h3>The key idea</h3><p>' + L.idea + '</p>'
+    + '<h3>How it goes</h3><ol class="steps">' + steps + '</ol>'
+    + '<h3>Worked example</h3>' + L.example
+    + '<div class="watchout"><strong>Watch out</strong><p>' + L.watch + '</p></div>'
+    + '<p><button type="button" class="btn" id="toPractice">Start the practice</button></p>';
+  document.getElementById('toPractice').addEventListener('click', function(){ setTab('practice'); window.scrollTo(0,0); });
+}
+function questionCard(t, kind, q, i){
+  var key = t.id + ':' + (kind==='practice' ? 'p' : 'c') + ':' + i;
+  var solved = !!state.answers[key];
+  var html = '<div class="qcard" data-key="' + key + '">';
+  html += '<div class="qtag">' + (q.src ? q.src + ' · ' : '') + 'Question ' + (i+1) + (solved ? ' · Answered correctly' : '') + '</div>';
+  html += '<p class="qtext">' + q.q + '</p>';
+  if(q.type === 'choice'){
+    html += '<div class="choices" role="group">';
+    q.choices.forEach(function(c, ci){ html += '<button type="button" class="choice" data-choice="' + ci + '">' + c + '</button>'; });
+    html += '</div>';
+  } else {
+    html += '<div class="qrow"><input class="qinput" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your answer" aria-label="Your answer"><button type="button" class="btn checkbtn">Check</button></div>';
+  }
+  if(kind === 'practice'){
+    html += '<div><button type="button" class="hintbtn">Show a hint</button><div class="hintbox">' + q.hint + '</div></div>';
+  }
+  html += '<div class="feedback" aria-live="polite"></div>';
+  html += '</div>';
+  return html;
+}
+function renderQuestions(t, kind){
+  var list = kind==='practice' ? t.practice : t.check;
+  var html = '';
+  if(kind==='practice'){
+    html += labHTML(t.id);
+    html += dragFillHTML(t);
+    html += dragOrderHTML(t);
+  }
+  if(kind==='check'){
+    var dn = 0; list.forEach(function(q,i){ if(state.answers[t.id+':c:'+i]) dn++; });
+    html += '<div class="scoreline"><span class="big">' + dn + ' of ' + list.length + ' correct</span><span>' + (dn===list.length ? 'You have this topic. Move on to the next one.' : 'Three questions, no hints from the lesson. Try them on your own first.') + '</span></div>';
+  }
+  list.forEach(function(q,i){ html += questionCard(t, kind, q, i); });
+  if(kind==='practice'){
+    html += '<p><button type="button" class="btn ghost" id="toCheck">Go to the check</button></p>';
+  }
+  var panel = document.getElementById('panel-' + kind);
+  panel.innerHTML = html;
+  if(kind==='practice'){
+    setupLab(t, panel);
+    var df = panel.querySelector('[data-dragfill]'); if(df) wireDragCard(t, df, false);
+    var dor = panel.querySelector('[data-dragorder]'); if(dor) wireDragCard(t, dor, true);
+  }
+  wireQuestions(t, kind, panel);
+  if(kind==='practice'){
+    var b = document.getElementById('toCheck');
+    if(b) b.addEventListener('click', function(){ setTab('check'); window.scrollTo(0,0); });
+  }
+}
+function wireQuestions(t, kind, panel){
+  var list = kind==='practice' ? t.practice : t.check;
+  var cards = panel.querySelectorAll('.qcard');
+  cards.forEach(function(card, i){
+    var q = list[i];
+    var key = card.getAttribute('data-key');
+    var fb = card.querySelector('.feedback');
+    var hintBtn = card.querySelector('.hintbtn');
+    var hintBox = card.querySelector('.hintbox');
+    if(hintBtn && hintBox){
+      hintBtn.addEventListener('click', function(){
+        var open = hintBox.classList.toggle('show');
+        hintBtn.textContent = open ? 'Hide the hint' : 'Show a hint';
+      });
+    }
+    function showFeedback(ok, pickedIdx){
+      fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+      if(ok){
+        fb.innerHTML = '<p><strong>Correct.</strong></p><p>' + q.explain + '</p>';
+      } else {
+        fb.innerHTML = '<p><strong>Not yet.</strong></p><p>' + q.explain + '</p><p>Read the explanation, then try again.</p>';
+      }
+      if(q.type==='choice'){
+        var btns = card.querySelectorAll('.choice');
+        btns.forEach(function(b, bi){
+          b.classList.remove('right','wrong');
+          if(bi === q.answer) b.classList.add('right');
+          else if(bi === pickedIdx && !ok) b.classList.add('wrong');
+        });
+      }
+    }
+    if(q.type === 'choice'){
+      var btns = card.querySelectorAll('.choice');
+      btns.forEach(function(b){
+        b.addEventListener('click', function(){
+          var picked = parseInt(this.getAttribute('data-choice'), 10);
+          btns.forEach(function(x){ x.classList.remove('picked'); });
+          this.classList.add('picked');
+          var ok = picked === q.answer;
+          if(ok){ state.answers[key] = true; saveState(); }
+          showFeedback(ok, picked);
+          refreshProgress(t, kind);
+        });
+      });
+    } else {
+      var input = card.querySelector('.qinput');
+      var btn = card.querySelector('.checkbtn');
+      function submit(){
+        var val = norm(input.value);
+        var ok = false;
+        (q.accept || []).forEach(function(a){ if(norm(a) === val) ok = true; });
+        if(ok){ state.answers[key] = true; saveState(); }
+        showFeedback(ok, -1);
+        refreshProgress(t, kind);
+      }
+      btn.addEventListener('click', submit);
+      input.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); submit(); } });
+    }
+    if(state.answers[key]){ showFeedback(true, q.type==='choice' ? q.answer : -1); }
+  });
+}
+function refreshProgress(t, kind){
+  renderHome();
+  if(kind==='check'){
+    var dn = 0; t.check.forEach(function(q,i){ if(state.answers[t.id+':c:'+i]) dn++; });
+    var score = document.querySelector('#panel-check .scoreline');
+    if(score){
+      score.innerHTML = '<span class="big">' + dn + ' of ' + t.check.length + ' correct</span><span>' + (dn===t.check.length ? 'You have this topic. Move on to the next one.' : 'Three questions, no hints from the lesson. Try them on your own first.') + '</span>';
+    }
+  }
+}
+
+/* ---------- Wire up ---------- */
+var searchInputEl = document.getElementById('searchInput');
+if(searchInputEl){
+  searchInputEl.addEventListener('input', function(){ searchQuery = this.value; applySearch(); renderIndex(); });
+  searchInputEl.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      var first = document.querySelector('.tcard[data-open]:not(.hidden)');
+      if(first) openTopic(first.getAttribute('data-open'));
+    }
+  });
+}
+var searchClearEl = document.getElementById('searchClear');
+if(searchClearEl) searchClearEl.addEventListener('click', function(){ searchQuery=''; if(searchInputEl){ searchInputEl.value=''; searchInputEl.focus(); } applySearch(); renderIndex(); });
+var indexSearchEl = document.getElementById('indexSearchInput');
+if(indexSearchEl) indexSearchEl.addEventListener('input', function(){ renderIndex(); });
+['openIndexBtn','openIndexBtn2','noResultsIndexBtn'].forEach(function(id){
+  var b = document.getElementById(id); if(b) b.addEventListener('click', openIndex);
+});
+var closeIndexEl = document.getElementById('closeIndexBtn'); if(closeIndexEl) closeIndexEl.addEventListener('click', closeIndex);
+var backdropEl = document.getElementById('indexBackdrop'); if(backdropEl) backdropEl.addEventListener('click', closeIndex);
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeIndex(); });
+document.getElementById('backBtn').addEventListener('click', goHome);
+document.getElementById('continueBtn').addEventListener('click', function(){ if(state.lastTopic) openTopic(state.lastTopic); });
+var tabs = document.querySelectorAll('.tab');
+tabs.forEach(function(tab){ tab.addEventListener('click', function(){ setTab(this.getAttribute('data-tab')); }); });
+renderHome();
+</script>
+</body>
+</html>
